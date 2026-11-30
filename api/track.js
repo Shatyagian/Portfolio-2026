@@ -2,6 +2,7 @@ import { insertEvents, insertVisit } from "./_store.js";
 import {
   empty,
   eventName,
+  header,
   identifier,
   json,
   parseUserAgent,
@@ -34,8 +35,8 @@ export default async function handler(request) {
     return json({ error: "Event batch kosong atau terlalu besar" }, 400);
   }
 
-  const country = text(request.headers.get("x-vercel-ip-country"), 8).toUpperCase();
-  const ua = parseUserAgent(request.headers.get("user-agent"));
+  const country = text(header(request, "x-vercel-ip-country"), 8).toUpperCase();
+  const ua = parseUserAgent(header(request, "user-agent"));
   const visits = [];
   const events = [];
 

@@ -2,9 +2,11 @@ import { insertContact } from "./_store.js";
 import {
   boolean,
   empty,
+  header,
   identifier,
   json,
   pathname,
+  readFormFields,
   readJson,
   text
 } from "./_util.js";
@@ -39,7 +41,7 @@ export default async function handler(request) {
     return json({ error: "Method not allowed" }, 405, { allow: "POST" });
   }
 
-  const type = request.headers.get("content-type") || "";
+  const type = header(request, "content-type");
 
   let fields;
   let wantsJson = true;
@@ -47,8 +49,7 @@ export default async function handler(request) {
   if (type.includes("application/json")) {
     fields = (await readJson(request)) || {};
   } else if (type.includes("application/x-www-form-urlencoded") || type.includes("multipart/form-data")) {
-    const form = await request.formData();
-    fields = Object.fromEntries(form.entries());
+    fields = await readFormFields(request);
     wantsJson = false;
   } else {
     return json({ error: "Unsupported content type" }, 415);
@@ -65,7 +66,7 @@ export default async function handler(request) {
   }
 
   const payload = validation;
-  payload.country = text(request.headers.get("x-vercel-ip-country"), 8).toUpperCase();
+  payload.country = text(header(request, "x-vercel-ip-country"), 8).toUpperCase();
 
   if (!payload.vid) {
     return wantsJson
