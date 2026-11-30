@@ -5,6 +5,9 @@ _original/
 # Video MP4 (dihosting di Vercel Blob; file lokal ada di _original/videos-blob/)
 assets/video/*.mp4
 
+# Dependensi
+node_modules/
+
 # File sistem
 Thumbs.db
 .DS_Store

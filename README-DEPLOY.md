@@ -5,9 +5,14 @@ Folder ini berisi source situs versi baru. Semua file statis — tidak butuh bui
 ## Isi folder
 
 ```
-index.html                      halaman utama
+index.html                      halaman utama + form kontak berizin
 styles.css                      seluruh styling (design system Dark Neon Studio)
 app.js                          filter project, galeri + zoom gambar, player video, menu mobile, reveal, katalog interaktif, cursor/counter/parallax
+analytics.js                    pageview, klik, dan submit form via fetchLater()
+api/                            endpoint /api/track, /api/contact, /api/stats
+admin/                          dashboard analytics privat
+middleware.js                   Basic Auth untuk /admin dan /api/stats di Vercel
+package.json / server.js        preview lokal lengkap termasuk endpoint API
 robots.txt / sitemap.xml        indexing search engine
 assets/images/                  gambar .webp/jpg/png (termasuk og-cover.jpg, apple-touch-icon.png)
 assets/catalog/                 12 halaman katalog (webp, 1130×1598)
@@ -32,6 +37,44 @@ npx serve .
 ```
 
 Buka URL yang muncul (biasanya `http://localhost:3000`).
+
+**Cara 3 (untuk menguji analytics & dashboard):**
+
+```powershell
+cd "C:\Users\USER\Portfolio-2026"
+npm.cmd install
+npm.cmd run dev
+```
+
+Buka <http://localhost:5173> untuk situs dan <http://localhost:5173/admin> untuk dashboard. Tanpa `DATABASE_URL`, data pengujian disimpan sementara di sistem (bukan di folder project). Basic Auth tidak diminta saat lokal.
+
+## Analytics privat
+
+Situs mencatat kunjungan, tampilan halaman, klik/interaksi, perangkat, browser, referrer, dan negara. Nama serta email **hanya disimpan** jika pengiriman form mencentang izin. Tanpa izin, pesan tetap tersimpan anonim dan tidak menampilkan identitas di dashboard. Form tidak mengirim email keluar.
+
+### Variabel lingkungan di Vercel
+
+Tambahkan di **Project Settings → Environment Variables**:
+
+| Nama | Fungsi |
+| --- | --- |
+| `DATABASE_URL` | Koneksi Vercel Postgres / Neon. Endpoint akan membuat tabel `sg_visits`, `sg_events`, dan `sg_contacts` otomatis saat pertama dipakai. |
+| `ADMIN_USER` | Username Basic Auth untuk `/admin` dan `/api/stats`. |
+| `ADMIN_PASS` | Password Basic Auth untuk `/admin` dan `/api/stats`. |
+
+Setelah variabel diset, lakukan **Redeploy** agar middleware aktif. Buka `https://shatyagianproject.vercel.app/admin` dan masukkan kredensial tersebut.
+
+### Endpoint
+
+- `POST /api/track` — menerima batch event/pageview dari `fetchLater()`.
+- `POST /api/contact` — menerima form `/api/contact` (JSON atau form-urlencoded), memvalidasi di server, dan menyimpan identitas hanya saat `consent` bernilai benar.
+- `GET /api/stats?range=7|30|90` — data dashboard, dilindungi Basic Auth.
+
+### Catatan privasi
+
+- Dashboard tidak menampilkan identitas pengunjung biasa; hanya agregat perangkat, browser, referrer, negara, halaman, dan event.
+- Kolom “Pesan berizin” hanya berisi entri dengan checkbox izin aktif.
+- Honeypot `website` dipakai untuk menyaring bot dan tidak ikut disimpan.
 
 ## Publikasi
 

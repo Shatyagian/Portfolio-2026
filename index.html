@@ -34,6 +34,7 @@
   <link rel="stylesheet" href="styles.css?v=31">
   <script src="assets/vendor/page-flip.browser.js" defer></script>
   <script src="app.js?v=25" defer></script>
+  <script src="analytics.js?v=1" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -130,8 +131,8 @@
       <div class="wf-hero__bottom">
         <p class="wf-hero__lede reveal">I turn raw footage into stories that hold attention, then design the visuals that carry them. Five years across brand content, campaigns, and live events.</p>
         <div class="wf-hero__actions reveal">
-          <a class="wf-pill wf-pill--accent" href="#video-work">View selected work <span aria-hidden="true">↓</span></a>
-          <a class="wf-link" href="#contact">Start a project <span aria-hidden="true">↗</span></a>
+          <a class="wf-pill wf-pill--accent" href="#video-work" data-track="hero_work">View selected work <span aria-hidden="true">↓</span></a>
+          <a class="wf-link" href="#contact" data-track="hero_contact">Start a project <span aria-hidden="true">↗</span></a>
         </div>
       </div>
 
@@ -615,6 +616,49 @@
           <a href="assets/documents/CV-Shatya-Gian-Harana-Suranto-2026.pdf" target="_blank" rel="noopener"><span>Resume</span>Open PDF ↗</a>
           <a href="https://www.instagram.com/mkg_indonesia/" target="_blank" rel="noopener"><span>Recent work</span>@mkg_indonesia ↗</a>
         </div>
+
+        <form class="wf-contact-form reveal" id="contact-form" data-analytics-form method="post" action="/api/contact" aria-labelledby="contact-form-title">
+          <div class="wf-contact-form__head">
+            <h3 id="contact-form-title">Atau titip pesan singkat</h3>
+            <p>Tanpa email keluar. Pilih mana yang boleh disimpan.</p>
+          </div>
+
+          <div class="wf-form-grid">
+            <div class="wf-field">
+              <label for="contact-name">Nama <span class="required-mark" aria-hidden="true">*</span></label>
+              <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="80" aria-describedby="consent-hint">
+            </div>
+            <div class="wf-field">
+              <label for="contact-email">Email <span class="required-mark" aria-hidden="true">*</span></label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="120" aria-describedby="consent-hint">
+            </div>
+          </div>
+
+          <div class="wf-field">
+            <label for="contact-message">Pesan <span aria-hidden="true">*</span></label>
+            <textarea id="contact-message" name="message" rows="4" minlength="10" maxlength="2000" autocomplete="off" required aria-describedby="contact-message-hint"></textarea>
+            <span class="wf-field__hint" id="contact-message-hint">Minimal 10 karakter.</span>
+          </div>
+
+          <div class="wf-field wf-field--consent">
+            <input id="contact-consent" name="consent" type="checkbox" value="yes">
+            <label for="contact-consent">Simpan nama dan email saya di dashboard privat</label>
+            <span class="wf-field__hint" id="consent-hint">Tanpa centangan, pesan tetap tersimpan tanpa nama dan email.</span>
+          </div>
+
+          <div class="wf-field wf-field--honeypot" aria-hidden="true">
+            <label for="contact-website">Website</label>
+            <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <input type="hidden" name="vid" data-analytics-vid>
+          <input type="hidden" name="session" data-analytics-session>
+
+          <div class="wf-contact-form__actions">
+            <button class="wf-pill wf-pill--accent" type="submit" data-contact-submit>Simpan saja <span aria-hidden="true">→</span></button>
+            <p class="wf-form-status" id="contact-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
 
         <footer class="wf-footer">
           <p>© 2026 Shatya Gian Harana Suranto</p>
