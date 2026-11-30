@@ -17,7 +17,7 @@ function normalize(context) {
   return context && typeof context === "object" ? context : {};
 }
 
-export default async function handler(request) {
+export async function POST(request) {
   if (request.method !== "POST") {
     return json({ error: "Method not allowed" }, 405, { allow: "POST" });
   }
@@ -113,3 +113,5 @@ export default async function handler(request) {
     return json({ error: "Gagal menyimpan analytics" }, 500);
   }
 }
+
+export default POST;

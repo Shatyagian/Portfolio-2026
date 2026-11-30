@@ -36,7 +36,7 @@ function contactPayload(fields) {
   };
 }
 
-export default async function handler(request) {
+export async function POST(request) {
   if (request.method !== "POST") {
     return json({ error: "Method not allowed" }, 405, { allow: "POST" });
   }
@@ -91,3 +91,5 @@ function redirect(status) {
     headers: { location: `/?contact=${status}#contact`, "cache-control": "no-store" }
   });
 }
+
+export default POST;

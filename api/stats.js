@@ -8,7 +8,7 @@ import {
   unauthorized
 } from "./_util.js";
 
-export default async function handler(request) {
+export async function GET(request) {
   if (request.method !== "GET") {
     return json({ error: "Method not allowed" }, 405, { allow: "GET" });
   }
@@ -29,3 +29,5 @@ export default async function handler(request) {
     return json({ error: "Statistik belum tersedia. Cek koneksi database." }, 500);
   }
 }
+
+export default GET;
