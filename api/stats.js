@@ -3,6 +3,7 @@ import {
   allowedRange,
   json,
   notConfigured,
+  requestUrl,
   requireAdmin,
   unauthorized
 } from "./_util.js";
@@ -17,7 +18,7 @@ export default async function handler(request) {
     return missing ? notConfigured() : unauthorized();
   }
 
-  const url = new URL(request.url);
+  const url = requestUrl(request);
   const days = allowedRange(url.searchParams.get("range"));
 
   try {

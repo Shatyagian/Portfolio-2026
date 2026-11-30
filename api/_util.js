@@ -17,6 +17,16 @@ export function empty(status = 204) {
   });
 }
 
+export function requestUrl(request, fallback = "http://localhost") {
+  const raw = request && request.url;
+  if (!raw) return new URL(fallback);
+  if (/^[a-z][a-z0-9+.-]*:\/\//i.test(raw)) return new URL(raw);
+
+  const host = header(request, "host") || "localhost";
+  const protocol = header(request, "x-forwarded-proto") || "https";
+  return new URL(raw, `${protocol}://${host}`);
+}
+
 export function header(request, name) {
   const headers = request && request.headers;
   if (!headers) return "";
