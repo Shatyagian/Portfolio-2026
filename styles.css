@@ -5831,6 +5831,7 @@ body.cursor-hover .cursor-ring {
 
   .wf-teaser-stack {
     --wf-teaser-w: min(94vw, 32rem);
+    overflow-x: clip;
   }
 
   .wf-hero__foot {
