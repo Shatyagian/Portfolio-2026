@@ -3,9 +3,9 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import track from "./api/track.js";
-import contact from "./api/contact.js";
-import stats from "./api/stats.js";
+import { POST as track } from "./api/track.js";
+import { POST as contact } from "./api/contact.js";
+import { GET as stats } from "./api/stats.js";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 5173);

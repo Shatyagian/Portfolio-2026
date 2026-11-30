@@ -113,5 +113,3 @@ export async function POST(request) {
     return json({ error: "Gagal menyimpan analytics" }, 500);
   }
 }
-
-export default POST;

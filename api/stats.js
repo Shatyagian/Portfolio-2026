@@ -29,5 +29,3 @@ export async function GET(request) {
     return json({ error: "Statistik belum tersedia. Cek koneksi database." }, 500);
   }
 }
-
-export default GET;

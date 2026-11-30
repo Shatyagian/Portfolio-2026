@@ -91,5 +91,3 @@ function redirect(status) {
     headers: { location: `/?contact=${status}#contact`, "cache-control": "no-store" }
   });
 }
-
-export default POST;
