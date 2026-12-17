@@ -231,8 +231,8 @@ body.menu-open .menu__item:nth-child(5) a { transition-delay: .4s; }
 .hero-media__sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .hero-frame {
   position: absolute; inset: 0; display: block; width: 100%; height: 100%; text-align: left;
-  clip-path: inset(12% 9%);
-  will-change: clip-path;
+  clip-path: none;
+  will-change: transform;
 }
 .hero-frame img { width: 100%; height: 100%; object-fit: cover; background: var(--bg-soft); transform: scale(1.12); will-change: transform; }
 .hero-frame__cap {

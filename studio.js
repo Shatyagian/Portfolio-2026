@@ -191,15 +191,14 @@
 
     if (prefersReduced.matches || window.innerWidth < 768) return;
 
-    // Hero media: frame clip + image zoom scrubbed over the sticky section.
+    // Hero media: frame starts full-bleed (no clip) and keeps a gentle zoom scrub.
     if (heroMedia && heroFrame) {
       const rect = heroMedia.getBoundingClientRect();
       const total = Math.max(1, rect.height - vh);
       const p = clamp(-rect.top / total, 0, 1);
-      const insetY = (12 * (1 - p)).toFixed(2);
-      heroFrame.style.clipPath = `inset(${insetY}% 9.0625%)`;
+      heroFrame.style.clipPath = "none";
       if (heroFrameImg) {
-        const s = lerp(1.12, 1.02, p);
+        const s = lerp(1.06, 1.02, p);
         heroFrameImg.style.transform = `scale(${s.toFixed(4)}) translateY(${((p - 0.5) * -3).toFixed(2)}%)`;
       }
     }
