@@ -1,5 +1,6 @@
 // Central content map for the sea-chart homepage.
-// Edit copy, numbers, media keys, and island positions here without touching scene code.
+// Positions, course order, card sides, sheet contents, and rooms live here.
+// Scene code reads this file; edit copy here without touching sea-app.js.
 window.SEA_DATA = {
   brand: {
     name: "Shatya Gian Harana Suranto",
@@ -12,15 +13,33 @@ window.SEA_DATA = {
     heroDek: "Video editor & graphic designer \u2014 each project on an island of its own.",
     email: "shatyagian@gmail.com",
     cv: "assets/documents/CV-Shatya-Gian-Harana-Suranto-2026.pdf",
-    portfolioPdf: "Shatya-Gian-Portfolio-Behance.pdf",
+    portfolioPdf: "Shatya-Gian-Portfolio-Behance.pdf"
   },
+
+  // The sailing order. Cards alternate sides; the island is framed opposite.
+  course: ["home", "cinema", "shorts", "cinematic", "design", "catalog", "results", "experience", "contact"],
+
+  regions: [
+    "Home waters",
+    "The cutting channel",
+    "Short-form shallows",
+    "Cinematic reach",
+    "The design coast",
+    "Print atelier",
+    "The measuring light",
+    "Maker\u2019s house",
+    "The shore"
+  ],
+
   stops: [
     {
       id: "home",
       label: "Home island",
       type: "home",
       nav: "Home",
-      x: 0, z: 0,
+      x: 0, z: 0, r: 5.2,
+      side: "r",
+      region: "Home waters",
       kicker: "The maker",
       title: "Creative Digital Marketing",
       formula: "raw footage \u2192 a story people feel",
@@ -33,14 +52,25 @@ window.SEA_DATA = {
       actions: [
         { label: "Start a project", href: "#contact", primary: true },
         { label: "Open CV", href: "assets/documents/CV-Shatya-Gian-Harana-Suranto-2026.pdf", external: true }
-      ]
+      ],
+      room: {
+        title: "The maker\u2019s desk",
+        line: "A quiet room with one portrait, one chart, and a door to the shore.",
+        objects: [
+          { id: "portrait", label: "Portrait", kind: "peek", image: "assets/images/img-001.webp?v=2", alt: "Shatya Gian at a dental industry event", title: "Shatya Gian", line: "Video editor and graphic designer based in Jakarta.", action: "Open the chart", mode: "chart" },
+          { id: "charts", label: "The chart", kind: "mode", mode: "chart", title: "The chart", line: "Nine islands, one sailing order." },
+          { id: "door", label: "Door to the shore", kind: "goto", goto: "contact", title: "The shore", line: "A short walk to the contact pier." }
+        ]
+      }
     },
     {
       id: "cinema",
       label: "Cinema hut",
       type: "cinema",
       nav: "Video work",
-      x: 26, z: -12,
+      x: 26, z: -12, r: 4.6,
+      side: "r",
+      region: "The cutting channel",
       kicker: "Featured film",
       title: "Teaser Presimposium",
       formula: "a dental event \u2192 a story worth watching",
@@ -52,14 +82,25 @@ window.SEA_DATA = {
         { kind: "video", key: "teaser", poster: "assets/images/Teaser.jpg", label: "Play Teaser Presimposium" },
         { kind: "video", key: "teaserAbout1", poster: "assets/images/img-009.webp", label: "Play teaser cut 1" },
         { kind: "video", key: "teaserAbout2", poster: "assets/images/teaser2.jpg", label: "Play teaser cut 2" }
-      ]
+      ],
+      room: {
+        title: "The cutting room",
+        line: "Three cuts on the desk. Pick one and the room tells you what it is.",
+        objects: [
+          { id: "screen", label: "Main screen", kind: "video", video: "teaser", title: "Teaser Presimposium", line: "The featured conference cut." },
+          { id: "reel-a", label: "Reel 01", kind: "video", video: "teaserAbout1", title: "Cut 01", line: "A faster opening beat." },
+          { id: "reel-b", label: "Reel 02", kind: "video", video: "teaserAbout2", title: "Cut 02", line: "A second pacing pass." }
+        ]
+      }
     },
     {
       id: "shorts",
       label: "Short-form reef",
       type: "reef",
       nav: "Short-form",
-      x: 48, z: 10,
+      x: 48, z: 10, r: 5.8,
+      side: "l",
+      region: "Short-form shallows",
       kicker: "Short-form",
       title: "Made for the scroll",
       formula: "one moment \u2192 a reel people finish",
@@ -74,14 +115,25 @@ window.SEA_DATA = {
         { kind: "video", key: "vid5", poster: "assets/images/ai1.jpg", label: "AI Promotion 01" },
         { kind: "video", key: "vid6", poster: "assets/images/ai2.jpg", label: "AI Promotion 02" },
         { kind: "video", key: "vid7", poster: "assets/images/ai3.jpg", label: "AI Promotion 03" }
-      ]
+      ],
+      room: {
+        title: "The reel shelf",
+        line: "Six small reels on one shelf. The phone plays whatever you touch.",
+        objects: [
+          { id: "phone", label: "Recap phone", kind: "video", video: "recap1", title: "Video Recap 01", line: "An event cut built for the first two seconds." },
+          { id: "ai-reel", label: "AI promo reel", kind: "video", video: "vid5", title: "AI Promotion 01", line: "A short AI-assisted social cut." },
+          { id: "shelf", label: "All six reels", kind: "sheet", title: "Short-form shelf", line: "Recaps and AI promos in one list." }
+        ]
+      }
     },
     {
       id: "cinematic",
       label: "Cinematic islets",
       type: "cinematic",
       nav: "Cinematic",
-      x: 18, z: 30,
+      x: 18, z: 30, r: 4.2,
+      side: "r",
+      region: "Cinematic reach",
       kicker: "Cinematic / on set",
       title: "Slower cuts, wider frames",
       formula: "a room full of people \u2192 a film",
@@ -92,14 +144,25 @@ window.SEA_DATA = {
       media: [
         { kind: "video", key: "teaser2", poster: "assets/images/teaser2.jpg", label: "Teaser Presimposium 2" },
         { kind: "link", href: "https://youtu.be/Nr9gobMHl2A?si=lGM7P5-KUnNgFOkK", poster: "https://img.youtube.com/vi/Nr9gobMHl2A/hqdefault.jpg", label: "Film assistant \u2014 watch on YouTube", meta: "On-set \u00b7 Film assistant" }
-      ]
+      ],
+      room: {
+        title: "The screening hut",
+        line: "One screen, one camera case, one window onto a set.",
+        objects: [
+          { id: "screen", label: "Cinematic screen", kind: "video", video: "teaser2", title: "Teaser Presimposium 2", line: "A slower, moodier conference cut." },
+          { id: "camera", label: "Camera case", kind: "sheet", title: "On-set notes", line: "The film-assistant credit and the wider-frame approach." },
+          { id: "window", label: "Set window", kind: "peek", image: "https://img.youtube.com/vi/Nr9gobMHl2A/hqdefault.jpg", alt: "Film assistant YouTube thumbnail", title: "Film assistant", line: "A YouTube credit from the set.", href: "https://youtu.be/Nr9gobMHl2A?si=lGM7P5-KUnNgFOkK", action: "Watch on YouTube" }
+        ]
+      }
     },
     {
       id: "design",
       label: "Design coast",
       type: "design",
       nav: "Design",
-      x: -28, z: 18,
+      x: -28, z: 18, r: 5.6,
+      side: "l",
+      region: "The design coast",
       kicker: "Graphic design",
       title: "Design that sells the story",
       formula: "a brand need \u2192 a visual system",
@@ -127,29 +190,52 @@ window.SEA_DATA = {
           { src: "assets/images/img-048.webp", alt: "Instagram welcome-message automation" },
           { src: "assets/images/img-050.webp", alt: "Instagram response flow on mobile" }
         ]}
-      ]
+      ],
+      room: {
+        title: "The design studio",
+        line: "Four pinned boards: marketplace, print, event, and a chat flow.",
+        objects: [
+          { id: "market", label: "Marketplace board", kind: "zoom", image: "assets/images/stream1.jpg", alt: "Live-shopping stream visual 1", title: "Marketplace Visual", line: "Campaign visuals for a busy storefront." },
+          { id: "print", label: "Print board", kind: "zoom", image: "assets/images/catalog.webp", alt: "Printed catalog page 1", title: "Visual Cetak", line: "Clean print layout and product rhythm." },
+          { id: "event", label: "Event board", kind: "zoom", image: "assets/images/img-033.webp", alt: "3D booth concept shown in a design application", title: "Event ISID 2026", line: "A booth concept for a crowded hall." },
+          { id: "chat", label: "Chat phone", kind: "zoom", image: "assets/images/img-046.webp", alt: "Automated Instagram direct-message response", title: "Automation Chat", line: "A welcome flow that answers fast." }
+        ]
+      }
     },
     {
       id: "catalog",
       label: "Catalog house",
       type: "catalog",
       nav: "Catalog",
-      x: -48, z: -8,
+      x: -48, z: -8, r: 4.8,
+      side: "r",
+      region: "Print atelier",
       kicker: "Editorial / print",
       title: "Twelve pages, one system.",
       formula: "products \u2192 a catalog people can browse",
       stat: "12 pages",
       statLabel: "in one product catalog",
       statSource: "Maklon catalog for Prima Dental / MKG Indonesia. Drag the corner or use the arrows.",
-      body: "The Maklon catalog for Prima Dental / MKG Indonesia — layout, typography, and product rhythm built as one system.",
-      catalog: { srcBase: "assets/catalog/page-", count: 12, label: "Maklon catalog" }
+      body: "The Maklon catalog for Prima Dental / MKG Indonesia \u2014 layout, typography, and product rhythm built as one system.",
+      catalog: { srcBase: "assets/catalog/page-", count: 12, label: "Maklon catalog" },
+      room: {
+        title: "The print atelier",
+        line: "One open book, one loose page, one desk full of type decisions.",
+        objects: [
+          { id: "book", label: "Open catalog", kind: "catalog", title: "Maklon catalog", line: "Twelve pages, six spreads, one system." },
+          { id: "page", label: "Loose page", kind: "zoom", image: "assets/catalog/page-01.webp", alt: "Maklon catalog page 1", title: "Page 01", line: "The opening spread." },
+          { id: "desk", label: "Layout desk", kind: "sheet", title: "Catalog notes", line: "Type, product rhythm, and the printed result." }
+        ]
+      }
     },
     {
       id: "results",
       label: "The lighthouse",
       type: "lighthouse",
       nav: "Results",
-      x: -18, z: -34,
+      x: -18, z: -34, r: 4.4,
+      side: "l",
+      region: "The measuring light",
       kicker: "Instagram results",
       title: "Attention, measured.",
       formula: "content \u2192 measurable growth",
@@ -165,14 +251,25 @@ window.SEA_DATA = {
       ],
       actions: [
         { label: "See the full performance page", href: "performance.html", primary: true }
-      ]
+      ],
+      room: {
+        title: "The lamp room",
+        line: "The beam sweeps four numbers across the water.",
+        objects: [
+          { id: "views", label: "Views dial", kind: "sheet", title: "118,109 views", line: "Total views in 60 days, up 16.5%." },
+          { id: "followers", label: "Follower counter", kind: "sheet", title: "2,061 followers", line: "The account at the end of the reporting window." },
+          { id: "window", label: "Report window", kind: "peek", title: "Performance page", line: "The full IPK breakdown.", href: "performance.html", action: "Open performance" }
+        ]
+      }
     },
     {
       id: "experience",
       label: "The house",
       type: "house",
       nav: "Experience",
-      x: 46, z: -34,
+      x: 46, z: -34, r: 5.0,
+      side: "r",
+      region: "Maker\u2019s house",
       kicker: "Experience",
       title: "The road so far.",
       formula: "practice \u2192 a steady craft",
@@ -189,14 +286,25 @@ window.SEA_DATA = {
       certs: [
         { src: "assets/images/img-064.webp", alt: "BNSP Multimedia certificate issued in 2023", label: "BNSP multimedia", year: "2023" },
         { src: "assets/images/img-063.webp", alt: "P2KPTK2 Multimedia competence training certificate issued in 2022", label: "P2KPTK2 training", year: "2022" }
-      ]
+      ],
+      room: {
+        title: "The house",
+        line: "A desk, a tool wall, and two certificates on the near wall.",
+        objects: [
+          { id: "desk", label: "Work desk", kind: "sheet", title: "Experience", line: "Three roles that shaped the craft." },
+          { id: "tools", label: "Tool wall", kind: "sheet", title: "Tools", line: "Premiere, After Effects, Lightroom, Photoshop, Illustrator, CapCut." },
+          { id: "cert", label: "BNSP certificate", kind: "zoom", image: "assets/images/img-064.webp", alt: "BNSP Multimedia certificate issued in 2023", title: "BNSP multimedia", line: "Issued in 2023." }
+        ]
+      }
     },
     {
       id: "contact",
       label: "Credits pier",
       type: "pier",
       nav: "Contact",
-      x: 8, z: 48,
+      x: 8, z: 48, r: 4.6,
+      side: "l",
+      region: "The shore",
       kicker: "Contact",
       title: "Let\u2019s make something people remember.",
       formula: "your idea \u2192 a visual that lands",
@@ -211,7 +319,16 @@ window.SEA_DATA = {
         { label: "LinkedIn", value: "Profile", href: "https://www.linkedin.com/in/shatya-gian-harana-suranto" },
         { label: "Resume", value: "Open PDF", href: "assets/documents/CV-Shatya-Gian-Harana-Suranto-2026.pdf" },
         { label: "Recent work", value: "@mkg_indonesia", href: "https://www.instagram.com/mkg_indonesia/" }
-      ]
+      ],
+      room: {
+        title: "The pier office",
+        line: "A letter, a phone, and a map of the islands you have visited.",
+        objects: [
+          { id: "letter", label: "Message letter", kind: "sheet", title: "Leave a note", line: "The contact form is ready below." },
+          { id: "phone", label: "Phone", kind: "peek", title: "WhatsApp", line: "+62 882-9323-7643", href: "https://wa.me/6288293237643", action: "Open WhatsApp" },
+          { id: "map", label: "Chart map", kind: "mode", mode: "chart", title: "The chart", line: "See every island from above." }
+        ]
+      }
     }
   ]
 };

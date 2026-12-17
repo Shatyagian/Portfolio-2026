@@ -6,7 +6,7 @@
   <meta name="format-detection" content="telephone=no">
   <meta name="google-site-verification" content="8ztjIErGUzueqQNlTT-L17DI4gqG67p1E7c6Yp6AlmI">
   <title>Shatya Gian | Video Editor & Graphic Designer Portfolio</title>
-  <meta name="description" content="Portfolio of Shatya Gian Harana Suranto, a Jakarta-based video editor and graphic designer. Explore video work, graphic design, a product catalog, and Instagram results â€” presented as a living sea chart.">
+  <meta name="description" content="Portfolio of Shatya Gian Harana Suranto, a Jakarta-based video editor and graphic designer. Explore video work, graphic design, a product catalog, and Instagram results — presented as a living sea chart.">
   <meta name="author" content="Shatya Gian Harana Suranto">
   <meta name="keywords" content="video editor portfolio, graphic designer Jakarta, creative digital marketing, motion graphics, short-form video, visual designer, Shatya Gian">
   <meta name="theme-color" content="#F4F5F6">
@@ -27,7 +27,7 @@
   <meta property="og:image:alt" content="Shatya Gian Harana Suranto portfolio">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Shatya Gian | Video Editor & Graphic Designer Portfolio">
-  <meta name="twitter:description" content="Video editing, graphic design, and measured Instagram results â€” on a living sea chart.">
+  <meta name="twitter:description" content="Video editing, graphic design, and measured Instagram results — on a living sea chart.">
   <meta name="twitter:image" content="https://shatyagianproject.vercel.app/assets/images/img-001.webp">
   <meta name="twitter:image:alt" content="Shatya Gian Harana Suranto portfolio">
   <script type="application/ld+json">
@@ -41,57 +41,49 @@
   </script>
   <link rel="preload" href="assets/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="sea.css?v=6">
+  <link rel="stylesheet" href="sea.css?v=7">
   <script src="analytics.js?v=1" defer></script>
   <script type="importmap">
     { "imports": { "three": "./assets/vendor/three/three.module.min.js" } }
   </script>
 </head>
-<body class="sea-page">
+<body class="sea-page" data-mode="intro">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- LOADER -->
-  <div class="loader" id="loader" aria-label="Loading the chart" role="status">
-    <div class="loader__inner">
-      <p class="loader__eyebrow">Shatya Gian &middot; Portfolio / 2026</p>
-      <div class="loader__card">
-        <p class="loader__card-kicker">Charting the work</p>
-        <h1 class="loader__title">A sea of <em>stories.</em></h1>
-        <p class="loader__sub">Video, design, and the numbers behind them &mdash; one island at a time.</p>
-        <div class="loader__bar" aria-hidden="true"><span class="loader__bar-fill" id="loader-fill"></span></div>
-        <p class="loader__count"><span id="loader-pct">0</span>%</p>
-      </div>
-      <p class="loader__note">no sound &middot; best on a modern browser</p>
-    </div>
+  <!-- LOADER: a small deck of island cards shuffles while the chart is prepared -->
+  <div class="loader" id="loader" aria-label="Preparing the chart" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="deck" id="deck" aria-hidden="true"></div>
+    <p class="loader__cap">Charting the work <span>&middot;</span> <span id="loader-pct">0</span>%</p>
   </div>
 
-  <!-- AMBIENT LAYER (fixed canvas) -->
+  <!-- Fixed sea canvas -->
   <div class="sea-stage" id="sea-stage" aria-hidden="true">
     <canvas class="sea-canvas" id="sea-canvas"></canvas>
     <div class="sea-vignette"></div>
     <div class="sea-grain"></div>
   </div>
 
-  <!-- TOP BAR -->
   <header class="mast" id="mast">
     <a class="mast__brand" href="#top" data-goto="home" aria-label="Shatya Gian home">
       <span class="mast__name">Shatya Gian</span>
       <span class="mast__role">Creative Digital Marketing</span>
     </a>
+    <div class="mast__where">
+      <p id="where" aria-live="polite">Home waters</p>
+      <p id="tally">Visited 1 of 9 islands</p>
+    </div>
     <div class="mast__right">
       <span class="mast__status"><i aria-hidden="true"></i>Available for work</span>
       <button class="mast__menu" id="menu-toggle" type="button" aria-expanded="false" aria-controls="chart-menu">
         <span class="mast__menu-label" id="menu-toggle-label">Index</span>
-        <span class="mast__menu-icon" aria-hidden="true"><i></i><i></i></span>
       </button>
     </div>
   </header>
 
-  <!-- CHART / NAV OVERLAY -->
   <div class="chart-menu" id="chart-menu" aria-hidden="true">
     <div class="chart-menu__inner">
       <p class="chart-menu__eyebrow">The chart</p>
-      <ol class="chart-menu__list" id="chart-menu-list"><!-- built by JS --></ol>
+      <ol class="chart-menu__list" id="chart-menu-list"></ol>
       <div class="chart-menu__foot">
         <a class="chart-menu__mail" href="mailto:shatyagian@gmail.com">shatyagian@gmail.com</a>
         <p class="chart-menu__place">Jakarta, Indonesia</p>
@@ -99,11 +91,15 @@
     </div>
   </div>
 
-  <!-- FLOATING HUD -->
+  <ol class="marks" id="marks" aria-label="The stops"></ol>
+  <div class="pbar" id="pbar" aria-hidden="true"><i></i></div>
+  <div class="chart-read" id="chartRead" hidden role="status" aria-live="polite"><b class="cr-n"></b><span class="cr-d"></span></div>
+  <div class="arrive" id="arrive" aria-hidden="true"><span class="t"></span></div>
+
   <div class="hud" id="hud" aria-hidden="true">
     <div class="hud__progress" id="hud-progress">
       <span class="hud__progress-dot" id="hud-dot"></span>
-      <span class="hud__progress-text"><span id="hud-visited">0</span> / <span id="hud-total">0</span> islands</span>
+      <span class="hud__progress-text"><span id="hud-visited">1</span> / <span id="hud-total">9</span> islands</span>
     </div>
     <div class="hud__compass" id="hud-compass" aria-hidden="true">
       <span class="hud__compass-n">N</span>
@@ -111,308 +107,279 @@
     </div>
   </div>
 
-  <!-- MODE DOCK -->
-  <nav class="dock" id="dock" aria-label="Chart controls">
-    <button class="dock__btn" data-mode="chart" type="button" aria-pressed="false">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M3 12h18M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/></svg>
-      <span>Chart</span>
-    </button>
-    <button class="dock__btn is-active" data-mode="tour" type="button" aria-pressed="true">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
-      <span>Tour</span>
-    </button>
-    <button class="dock__btn" data-mode="helm" type="button" aria-pressed="false">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/><circle cx="12" cy="12" r="3"/></svg>
-      <span>Helm</span>
-    </button>
-    <button class="dock__btn" data-mode="list" type="button" aria-pressed="false">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg>
-      <span>List</span>
-    </button>
+  <div class="flags" id="flags" aria-label="Elsewhere">
+    <a class="flag flag--be" href="https://www.behance.net/shatyagian1/projects" target="_blank" rel="noopener" aria-label="Behance (opens in a new tab)"><b>Be</b></a>
+    <a class="flag flag--in" href="https://www.linkedin.com/in/shatya-gian-harana-suranto" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><b>In</b></a>
+    <a class="flag flag--ig" href="https://www.instagram.com/mkg_indonesia/" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)"><b>Ig</b></a>
+  </div>
+
+  <svg class="steer" id="steer" aria-hidden="true" viewBox="-40 -40 80 80">
+    <line y1="-28" y2="28"></line>
+    <circle class="drop" r="20"></circle>
+    <circle class="dot" r="5"></circle>
+    <circle class="knob" r="13"></circle>
+  </svg>
+  <div class="regions" id="regions" aria-hidden="true">
+    <span>Home waters</span><span>The cutting channel</span><span>Short-form shallows</span><span>The design coast</span><span>The measuring light</span>
+  </div>
+
+  <nav class="dock" id="dock" aria-label="Ways to look">
+    <button class="dock__btn" data-mode="tour" type="button" aria-pressed="false">Tour</button>
+    <button class="dock__btn is-active" data-mode="chart" type="button" aria-pressed="true">Chart</button>
+    <button class="dock__btn" data-mode="helm" type="button" aria-pressed="false">Helm</button>
+    <button class="dock__btn" data-mode="list" type="button" aria-pressed="false">List</button>
+    <button class="dock__btn dock__btn--out" data-mode="out" type="button" hidden>Outside</button>
   </nav>
 
-  <!-- HELM HINT -->
-  <p class="helm-hint" id="helm-hint" aria-live="polite">Drag or use arrow keys to steer. <span class="helm-hint__key">Shift</span> to go faster.</p>
+  <p class="helm-hint" id="helm-hint" aria-live="polite">Drag or use arrow keys to steer. Click an island to approach it.</p>
   <button class="helm-land" id="helm-land" type="button" hidden>Step ashore</button>
 
   <main id="main">
-
-    <!-- HERO (tour stop 0) -->
-    <section class="hero stop" id="top" data-stop="home" aria-labelledby="hero-title">
-      <div class="hero__inner">
-        <p class="eyebrow hero__eyebrow"><span class="eyebrow__line" aria-hidden="true"></span><span>Jakarta, Indonesia &middot; Portfolio / 2026</span></p>
-        <h1 id="hero-title" class="hero__title">
-          <span class="hero__line"><span class="hero__line-inner">This is Shatya&rsquo;s</span></span>
-          <span class="hero__line"><span class="hero__line-inner hero__line-inner--serif">portfolio.</span></span>
-        </h1>
-        <p class="hero__dek">Video editor &amp; graphic designer &mdash; each project on an island of its own.</p>
-        <div class="hero__actions">
-          <a class="btn-pill btn-pill--ink" href="#cinema" data-tour-next>
-            <span>Scroll for the tour</span>
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14m0 0 5-5m-5 5-5-5"/></svg>
-          </a>
-          <button class="btn-pill btn-pill--ghost" type="button" data-mode-switch="list">
-            <span>See all in a list</span>
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg>
-          </button>
+    <!-- INTRO: islands first, no card -->
+    <section class="hero stop" id="top" data-stop="home" data-side="r" aria-labelledby="hero-title">
+      <p class="who" hidden>This is Shatya&rsquo;s portfolio.</p>
+      <div class="hd">
+        <h1 id="hero-title">This is <span>Shatya&rsquo;s</span> <em>portfolio.</em></h1>
+        <p>Video editor &amp; graphic designer &mdash; nine stops on one living sea chart.</p>
+      </div>
+      <div class="hero-bar">
+        <a class="prompt" href="#cinema" data-tour-next>
+          <span class="prompt__arrow" aria-hidden="true">&#8964;</span>
+          <span class="prompt__long">Scroll for the tour</span>
+          <span class="prompt__short">Tour</span>
+        </a>
+        <button class="hero-link" type="button" data-mode-switch="chart">Open the chart</button>
+        <button class="hero-link" type="button" data-mode-switch="list">See all in a list</button>
+      </div>
+      <div class="tags" aria-label="Nearby islands">
+        <a href="#cinema" data-goto="cinema"><b>Cinema hut</b></a>
+        <a href="#shorts" data-goto="shorts"><b>Short-form reef</b></a>
+        <a href="#design" data-goto="design"><b>Design coast</b></a>
+      </div>
+      <noscript>
+        <div class="nojs">
+          <p>The sea chart needs JavaScript. Without it, the work is listed at the end of this page.</p>
+          <p><a href="mailto:shatyagian@gmail.com">shatyagian@gmail.com</a> &middot; <a href="assets/documents/CV-Shatya-Gian-Harana-Suranto-2026.pdf">R&eacute;sum&eacute; PDF</a> &middot; <a href="performance.html">Performance page</a></p>
         </div>
-      </div>
-      <div class="hero__scroll" aria-hidden="true">
-        <span class="hero__scroll-line"></span>
-        <span class="hero__scroll-text">scroll</span>
-      </div>
+      </noscript>
     </section>
 
-    <!-- TOUR STOPS (cards are positioned by CSS; scene moves camera) -->
+    <!-- TOUR: slim cards, one per island. Media lives in the sheet. -->
     <div class="tour" id="tour">
-
-      <section class="stop" id="cinema" data-stop="cinema" aria-labelledby="stop-cinema-title">
-        <div class="stop__card">
-          <p class="stop__num">01 <span>/ 07</span></p>
+      <section class="stop" id="cinema" data-stop="cinema" data-side="r" aria-labelledby="stop-cinema-title">
+        <article class="stop__card">
+          <p class="stop__num">01 <span>/ 08</span></p>
           <p class="stop__kicker">Featured film</p>
           <h2 class="stop__title" id="stop-cinema-title">Teaser <em>Presimposium.</em></h2>
           <p class="stop__formula">a dental event <span aria-hidden="true">&rarr;</span> a story worth watching</p>
-          <div class="stop__stat">
-            <strong class="stop__stat-value">4 cuts</strong>
-            <span class="stop__stat-label">built around one keynote story</span>
-          </div>
           <p class="stop__body">A featured cut for a dental-industry conference, shaped to introduce the event with pace, clarity, and a sense of occasion.</p>
-          <div class="stop__media stop__media--feature">
-            <button class="media-poster" type="button" data-project="teaser" aria-label="Play Teaser Presimposium">
-              <img src="assets/images/Teaser.jpg" alt="Teaser Presimposium cover" loading="lazy" decoding="async">
-              <span class="media-poster__play"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
-              <span class="media-poster__tag">Featured cut</span>
-            </button>
-          </div>
-          <div class="stop__thumbs">
-            <button class="thumb" type="button" data-project="teaserAbout1" aria-label="Play teaser cut 1"><img src="assets/images/img-009.webp" alt="" loading="lazy" decoding="async"><span>Cut 01</span></button>
-            <button class="thumb" type="button" data-project="teaserAbout2" aria-label="Play teaser cut 2"><img src="assets/images/teaser2.jpg" alt="" loading="lazy" decoding="async"><span>Cut 02</span></button>
-          </div>
-          <p class="stop__source">Conference teaser series for MKG &amp; IPROSIK 2026 / Presimposium Semarang.</p>
           <div class="stop__actions">
-            <a class="btn-link" href="#shorts" data-tour-next>Next: Short-form reef <span aria-hidden="true">&darr;</span></a>
+            <button class="card-btn" type="button" data-sheet="cinema">Open the film sheet</button>
+            <button class="card-btn card-btn--ghost" type="button" data-room="cinema">Step inside</button>
           </div>
-        </div>
+          <a class="next" href="#shorts" data-tour-next>Next: Short-form reef <span aria-hidden="true">&darr;</span></a>
+        </article>
       </section>
 
-      <section class="stop" id="shorts" data-stop="shorts" aria-labelledby="stop-shorts-title">
-        <div class="stop__card">
-          <p class="stop__num">02 <span>/ 07</span></p>
+      <section class="stop" id="shorts" data-stop="shorts" data-side="l" aria-labelledby="stop-shorts-title">
+        <article class="stop__card">
+          <p class="stop__num">02 <span>/ 08</span></p>
           <p class="stop__kicker">Short-form</p>
           <h2 class="stop__title" id="stop-shorts-title">Made for <em>the scroll.</em></h2>
           <p class="stop__formula">one moment <span aria-hidden="true">&rarr;</span> a reel people finish</p>
-          <div class="stop__stat">
-            <strong class="stop__stat-value">6 reels</strong>
-            <span class="stop__stat-label">event recaps &amp; AI promos</span>
-          </div>
           <p class="stop__body">Event recaps and AI promo videos built for pace, rhythm, and the first two seconds.</p>
-          <div class="stop__reels">
-            <button class="reel" type="button" data-project="recap1" aria-label="Play Video Recap 01"><img src="assets/images/recap1.jpg" alt="Video Recap 01" loading="lazy" decoding="async"><span class="reel__play" aria-hidden="true">&#9654;</span><span class="reel__name">Recap 01</span></button>
-            <button class="reel" type="button" data-project="recap2" aria-label="Play Video Recap 02"><img src="assets/images/recap2.jpg" alt="Video Recap 02" loading="lazy" decoding="async"><span class="reel__play" aria-hidden="true">&#9654;</span><span class="reel__name">Recap 02</span></button>
-            <button class="reel" type="button" data-project="recap3" aria-label="Play Video Recap 03"><img src="assets/images/recap3.jpg" alt="Video Recap 03" loading="lazy" decoding="async"><span class="reel__play" aria-hidden="true">&#9654;</span><span class="reel__name">Recap 03</span></button>
-            <button class="reel" type="button" data-project="vid5" aria-label="Play AI Promotion 01"><img src="assets/images/ai1.jpg" alt="AI Promotion 01" loading="lazy" decoding="async"><span class="reel__play" aria-hidden="true">&#9654;</span><span class="reel__name">AI Promo 01</span></button>
-            <button class="reel" type="button" data-project="vid6" aria-label="Play AI Promotion 02"><img src="assets/images/ai2.jpg" alt="AI Promotion 02" loading="lazy" decoding="async"><span class="reel__play" aria-hidden="true">&#9654;</span><span class="reel__name">AI Promo 02</span></button>
-            <button class="reel" type="button" data-project="vid7" aria-label="Play AI Promotion 03"><img src="assets/images/ai3.jpg" alt="AI Promotion 03" loading="lazy" decoding="async"><span class="reel__play" aria-hidden="true">&#9654;</span><span class="reel__name">AI Promo 03</span></button>
-          </div>
-          <p class="stop__source">Short-form video series produced for MKG Indonesia social channels.</p>
           <div class="stop__actions">
-            <a class="btn-link" href="#cinematic" data-tour-next>Next: Cinematic islets <span aria-hidden="true">&darr;</span></a>
+            <button class="card-btn" type="button" data-sheet="shorts">Open the reel shelf</button>
+            <button class="card-btn card-btn--ghost" type="button" data-room="shorts">Step inside</button>
           </div>
-        </div>
+          <a class="next" href="#cinematic" data-tour-next>Next: Cinematic islets <span aria-hidden="true">&darr;</span></a>
+        </article>
       </section>
 
-      <section class="stop" id="cinematic" data-stop="cinematic" aria-labelledby="stop-cinematic-title">
-        <div class="stop__card">
-          <p class="stop__num">03 <span>/ 07</span></p>
+      <section class="stop" id="cinematic" data-stop="cinematic" data-side="r" aria-labelledby="stop-cinematic-title">
+        <article class="stop__card">
+          <p class="stop__num">03 <span>/ 08</span></p>
           <p class="stop__kicker">Cinematic / on set</p>
           <h2 class="stop__title" id="stop-cinematic-title">Slower cuts, <em>wider frames.</em></h2>
           <p class="stop__formula">a room full of people <span aria-hidden="true">&rarr;</span> a film</p>
-          <div class="stop__stat">
-            <strong class="stop__stat-value">2 films</strong>
-            <span class="stop__stat-label">cinematic teaser &amp; on-set work</span>
-          </div>
           <p class="stop__body">Longer-form work where pacing, mood, and sound do the heavy lifting.</p>
-          <div class="stop__media stop__media--stack">
-            <button class="media-poster media-poster--wide" type="button" data-project="teaser2" aria-label="Play Teaser Presimposium 2">
-              <img src="assets/images/teaser2.jpg" alt="Teaser Presimposium 2 cover" loading="lazy" decoding="async">
-              <span class="media-poster__play"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
-              <span class="media-poster__tag">Cinematic teaser</span>
-            </button>
-            <a class="media-poster media-poster--wide media-poster--link" href="https://youtu.be/Nr9gobMHl2A?si=lGM7P5-KUnNgFOkK" target="_blank" rel="noopener" aria-label="Watch Film Assistant on YouTube">
-              <img src="https://img.youtube.com/vi/Nr9gobMHl2A/hqdefault.jpg" alt="Film assistant YouTube thumbnail" loading="lazy" decoding="async">
-              <span class="media-poster__play"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg></span>
-              <span class="media-poster__tag">Film assistant &middot; YouTube &#8599;</span>
-            </a>
-          </div>
-          <p class="stop__source">Presimposium Semarang teaser and a YouTube film-assistant credit.</p>
           <div class="stop__actions">
-            <a class="btn-link" href="#design" data-tour-next>Next: Design coast <span aria-hidden="true">&darr;</span></a>
+            <button class="card-btn" type="button" data-sheet="cinematic">Open the screening hut</button>
+            <button class="card-btn card-btn--ghost" type="button" data-room="cinematic">Step inside</button>
           </div>
-        </div>
+          <a class="next" href="#design" data-tour-next>Next: Design coast <span aria-hidden="true">&darr;</span></a>
+        </article>
       </section>
 
-      <section class="stop" id="design" data-stop="design" aria-labelledby="stop-design-title">
-        <div class="stop__card stop__card--wide">
-          <p class="stop__num">04 <span>/ 07</span></p>
+      <section class="stop" id="design" data-stop="design" data-side="l" aria-labelledby="stop-design-title">
+        <article class="stop__card">
+          <p class="stop__num">04 <span>/ 08</span></p>
           <p class="stop__kicker">Graphic design</p>
           <h2 class="stop__title" id="stop-design-title">Design that sells <em>the story.</em></h2>
           <p class="stop__formula">a brand need <span aria-hidden="true">&rarr;</span> a visual system</p>
-          <div class="stop__stat">
-            <strong class="stop__stat-value">4 cases</strong>
-            <span class="stop__stat-label">marketplace, print, event, automation</span>
-          </div>
           <p class="stop__body">Marketplace visuals, print collateral, event visuals, and automated reply flows &mdash; built to look sharp and work hard.</p>
-          <div class="design-grid">
-            <article class="design-case">
-              <div class="design-case__head"><h3>Marketplace Visual</h3><p>Campaign visuals</p></div>
-              <div class="design-case__imgs">
-                <button class="design-img" type="button" data-zoom="assets/images/stream1.jpg" data-zoom-alt="Live-shopping stream visual 1"><img src="assets/images/stream1.jpg" alt="Live-shopping stream visual 1" loading="lazy" decoding="async"></button>
-                <button class="design-img" type="button" data-zoom="assets/images/stream2.jpg" data-zoom-alt="Live-shopping stream visual 2"><img src="assets/images/stream2.jpg" alt="Live-shopping stream visual 2" loading="lazy" decoding="async"></button>
-                <button class="design-img" type="button" data-zoom="assets/images/stream3.jpg" data-zoom-alt="Live-shopping stream visual 3"><img src="assets/images/stream3.jpg" alt="Live-shopping stream visual 3" loading="lazy" decoding="async"></button>
-              </div>
-            </article>
-            <article class="design-case">
-              <div class="design-case__head"><h3>Visual Cetak</h3><p>Print / layout</p></div>
-              <div class="design-case__imgs">
-                <button class="design-img" type="button" data-zoom="assets/images/catalog.webp" data-zoom-alt="Printed catalog page 1"><img src="assets/images/catalog.webp" alt="Printed catalog page 1" loading="lazy" decoding="async"></button>
-                <button class="design-img" type="button" data-zoom="assets/images/catalog1.webp" data-zoom-alt="Printed catalog page 2"><img src="assets/images/catalog1.webp" alt="Printed catalog page 2" loading="lazy" decoding="async"></button>
-                <button class="design-img" type="button" data-zoom="assets/images/catalog2.webp" data-zoom-alt="Printed catalog page 3"><img src="assets/images/catalog2.webp" alt="Printed catalog page 3" loading="lazy" decoding="async"></button>
-              </div>
-            </article>
-            <article class="design-case">
-              <div class="design-case__head"><h3>Event ISID 2026</h3><p>Event visual</p></div>
-              <div class="design-case__imgs design-case__imgs--two">
-                <button class="design-img" type="button" data-zoom="assets/images/img-033.webp" data-zoom-alt="3D booth concept shown in a design application"><img src="assets/images/img-033.webp" alt="3D booth concept" loading="lazy" decoding="async"></button>
-                <button class="design-img" type="button" data-zoom="assets/images/Untitled-2.webp" data-zoom-alt="ISID 2026 event documentation"><img src="assets/images/Untitled-2.webp" alt="ISID 2026 event documentation" loading="lazy" decoding="async"></button>
-              </div>
-            </article>
-            <article class="design-case">
-              <div class="design-case__head"><h3>Automation Chat</h3><p>DM flow</p></div>
-              <div class="design-case__imgs">
-                <button class="design-img" type="button" data-zoom="assets/images/img-046.webp" data-zoom-alt="Automated Instagram direct-message response"><img src="assets/images/img-046.webp" alt="Automated Instagram DM response" loading="lazy" decoding="async"></button>
-                <button class="design-img" type="button" data-zoom="assets/images/img-048.webp" data-zoom-alt="Instagram welcome-message automation"><img src="assets/images/img-048.webp" alt="Instagram welcome-message automation" loading="lazy" decoding="async"></button>
-                <button class="design-img" type="button" data-zoom="assets/images/img-050.webp" data-zoom-alt="Instagram response flow on mobile"><img src="assets/images/img-050.webp" alt="Instagram response flow on mobile" loading="lazy" decoding="async"></button>
-              </div>
-            </article>
-          </div>
-          <p class="stop__source">Selected graphic design and digital-marketing work for MKG Indonesia.</p>
           <div class="stop__actions">
-            <a class="btn-link" href="#catalog" data-tour-next>Next: Catalog house <span aria-hidden="true">&darr;</span></a>
+            <button class="card-btn" type="button" data-sheet="design">Open the design studio</button>
+            <button class="card-btn card-btn--ghost" type="button" data-room="design">Step inside</button>
           </div>
-        </div>
+          <a class="next" href="#catalog" data-tour-next>Next: Catalog house <span aria-hidden="true">&darr;</span></a>
+        </article>
       </section>
 
-      <section class="stop" id="catalog" data-stop="catalog" aria-labelledby="stop-catalog-title">
-        <div class="stop__card stop__card--wide">
-          <p class="stop__num">05 <span>/ 07</span></p>
+      <section class="stop" id="catalog" data-stop="catalog" data-side="r" aria-labelledby="stop-catalog-title">
+        <article class="stop__card">
+          <p class="stop__num">05 <span>/ 08</span></p>
           <p class="stop__kicker">Editorial / print</p>
           <h2 class="stop__title" id="stop-catalog-title">Twelve pages, <em>one system.</em></h2>
           <p class="stop__formula">products <span aria-hidden="true">&rarr;</span> a catalog people can browse</p>
-          <div class="stop__stat">
-            <strong class="stop__stat-value">12 pages</strong>
-            <span class="stop__stat-label">in one product catalog</span>
-          </div>
-          <p class="stop__body">The Maklon catalog for Prima Dental / MKG Indonesia &mdash; layout, typography, and product rhythm built as one system. Drag the corner or use the arrows.</p>
-          <div class="catalog-shell">
-            <div class="catalog-stage" data-catalog>
-              <button class="catalog-arrow" type="button" data-catalog-prev aria-label="Previous catalog page"><span aria-hidden="true">&#8592;</span></button>
-              <div class="catalog-viewport">
-                <div class="catalog-book" id="catalog-book" data-catalog-book></div>
-              </div>
-              <button class="catalog-arrow" type="button" data-catalog-next aria-label="Next catalog page"><span aria-hidden="true">&#8594;</span></button>
-            </div>
-            <div class="catalog-toolbar">
-              <p class="catalog-status" data-catalog-status>Pages 1&ndash;2 of 12</p>
-              <div class="catalog-dots" data-catalog-dots aria-label="Catalog pages"></div>
-            </div>
-          </div>
-          <p class="stop__source">Maklon catalog for Prima Dental / MKG Indonesia.</p>
+          <p class="stop__body">The Maklon catalog for Prima Dental / MKG Indonesia &mdash; layout, typography, and product rhythm built as one system.</p>
           <div class="stop__actions">
-            <a class="btn-link" href="#results" data-tour-next>Next: The lighthouse <span aria-hidden="true">&darr;</span></a>
+            <button class="card-btn" type="button" data-sheet="catalog">Open the catalog</button>
+            <button class="card-btn card-btn--ghost" type="button" data-room="catalog">Step inside</button>
           </div>
-        </div>
+          <a class="next" href="#results" data-tour-next>Next: The lighthouse <span aria-hidden="true">&darr;</span></a>
+        </article>
       </section>
 
-      <section class="stop" id="results" data-stop="results" aria-labelledby="stop-results-title">
-        <div class="stop__card">
-          <p class="stop__num">06 <span>/ 07</span></p>
+      <section class="stop" id="results" data-stop="results" data-side="l" aria-labelledby="stop-results-title">
+        <article class="stop__card">
+          <p class="stop__num">06 <span>/ 08</span></p>
           <p class="stop__kicker">Instagram results</p>
           <h2 class="stop__title" id="stop-results-title">Attention, <em>measured.</em></h2>
           <p class="stop__formula">content <span aria-hidden="true">&rarr;</span> measurable growth</p>
-          <div class="stop__stat">
-            <strong class="stop__stat-value">118,109</strong>
-            <span class="stop__stat-label">total views in 60 days</span>
+          <p class="stop__body"><strong data-count="118109" data-count-format="comma">118,109</strong> total views in 60 days for @mkg_indonesia.</p>
+          <div class="stop__actions">
+            <button class="card-btn" type="button" data-sheet="results">Open the light room</button>
+            <button class="card-btn card-btn--ghost" type="button" data-room="results">Step inside</button>
           </div>
-          <p class="stop__body">A short look at what moved for <strong>@mkg_indonesia</strong> (20 Sep&ndash;19 Nov 2026). The full IPK breakdown lives on the performance page.</p>
-          <div class="metric-grid">
-            <div class="metric"><strong data-count="118109" data-count-format="comma">118,109</strong><span>Total views <em>+16.5%</em></span></div>
-            <div class="metric"><strong data-count="23207" data-count-format="comma">23,207</strong><span>Accounts reached <em>+80.4%</em></span></div>
-            <div class="metric"><strong data-count="2061" data-count-format="comma">2,061</strong><span>Followers</span></div>
-            <div class="metric"><strong data-count="2913" data-count-format="comma">2,913</strong><span>Profile visits <em>60 days</em></span></div>
-          </div>
-          <div class="stop__actions stop__actions--row">
-            <a class="btn-pill btn-pill--ink" href="performance.html">See the full performance page <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-            <a class="btn-link" href="#experience" data-tour-next>Next: The house <span aria-hidden="true">&darr;</span></a>
-          </div>
-          <p class="stop__source">Instagram Insights for @mkg_indonesia, 20 Sep&ndash;19 Nov 2026. Views +16.5%.</p>
-        </div>
+          <a class="next" href="#experience" data-tour-next>Next: The house <span aria-hidden="true">&darr;</span></a>
+        </article>
       </section>
 
-      <section class="stop" id="experience" data-stop="experience" aria-labelledby="stop-experience-title">
-        <div class="stop__card stop__card--wide">
-          <p class="stop__num">07 <span>/ 07</span></p>
+      <section class="stop" id="experience" data-stop="experience" data-side="r" aria-labelledby="stop-experience-title">
+        <article class="stop__card">
+          <p class="stop__num">07 <span>/ 08</span></p>
           <p class="stop__kicker">Experience</p>
           <h2 class="stop__title" id="stop-experience-title">The road <em>so far.</em></h2>
           <p class="stop__formula">practice <span aria-hidden="true">&rarr;</span> a steady craft</p>
-          <div class="stop__stat">
-            <strong class="stop__stat-value">2022&mdash;now</strong>
-            <span class="stop__stat-label">MKG Indonesia / PT. Daya Agung Mandiri</span>
-          </div>
           <p class="stop__body">A handful of roles that shaped how I think about visuals, stories, and the people who watch them.</p>
-          <div class="exp-list">
-            <div class="exp-item"><span class="exp-year">2022 &mdash; Present</span><div><h3>Creative Digital Marketing</h3><p>MKG Indonesia, PT. Daya Agung Mandiri</p><p class="exp-note">Owned content creation, graphic design, video production, social media, and web/automation workflows.</p></div></div>
-            <div class="exp-item"><span class="exp-year">2023 &mdash; 2024</span><div><h3>Freelance Video Editor</h3><p>AKV Production &middot; PT. Aldana Perkasa</p><p class="exp-note">Edited video projects for agency and production needs.</p></div></div>
-            <div class="exp-item"><span class="exp-year">2021</span><div><h3>Video Editor &amp; Data Entry</h3><p>Taman Safari Indonesia, Bogor</p><p class="exp-note">Internship focused on video editing and structured data work.</p></div></div>
-          </div>
-          <div class="house-cols">
-            <div class="house-col">
-              <p class="house-col__label">Tools</p>
-              <div class="tool-tags"><span>Premiere Pro</span><span>After Effects</span><span>Lightroom</span><span>Photoshop</span><span>Illustrator</span><span>CapCut</span></div>
-            </div>
-            <div class="house-col">
-              <p class="house-col__label">Certificates</p>
-              <div class="certs">
-                <button class="cert" type="button" data-zoom="assets/images/img-064.webp" data-zoom-alt="BNSP Multimedia certificate issued in 2023" aria-label="Zoom BNSP certificate"><img src="assets/images/img-064.webp" alt="BNSP Multimedia certificate" loading="lazy" decoding="async"><span>BNSP &middot; 2023</span></button>
-                <button class="cert" type="button" data-zoom="assets/images/img-063.webp" data-zoom-alt="P2KPTK2 Multimedia competence training certificate issued in 2022" aria-label="Zoom P2KPTK2 certificate"><img src="assets/images/img-063.webp" alt="P2KPTK2 certificate" loading="lazy" decoding="async"><span>P2KPTK2 &middot; 2022</span></button>
-              </div>
-            </div>
-          </div>
-          <p class="stop__source">Content creation, design, video, social, and AI-assisted workflows.</p>
           <div class="stop__actions">
-            <a class="btn-link" href="#contact" data-tour-next>Last: the shore <span aria-hidden="true">&darr;</span></a>
+            <button class="card-btn" type="button" data-sheet="experience">Open the house</button>
+            <button class="card-btn card-btn--ghost" type="button" data-room="experience">Step inside</button>
           </div>
-        </div>
+          <a class="next" href="#contact" data-tour-next>Last: the shore <span aria-hidden="true">&darr;</span></a>
+        </article>
       </section>
     </div>
 
-    <!-- CONTACT / PIER -->
-    <section class="pier stop" id="contact" data-stop="contact" aria-labelledby="contact-title">
-      <div class="pier__inner">
+    <!-- SHORE: the contact card is slim; the form lives in the sheet -->
+    <section class="stop pier" id="contact" data-stop="contact" data-side="l" aria-labelledby="contact-title">
+      <article class="stop__card">
         <p class="stop__num">The shore</p>
         <p class="stop__kicker">Contact</p>
-        <h2 class="pier__title" id="contact-title">Let&rsquo;s make something <em>people remember.</em></h2>
-        <p class="pier__dek">A video, a campaign, a brand that needs a visual voice &mdash; I&rsquo;d love to hear about it.</p>
-        <div class="pier__grid">
-          <div class="pier__links">
-            <a class="pier-link" href="mailto:shatyagian@gmail.com"><span class="pier-link__label">Email</span><span class="pier-link__value">shatyagian@gmail.com</span><span class="pier-link__arr" aria-hidden="true">&#8599;</span></a>
-            <a class="pier-link" href="https://wa.me/6288293237643" target="_blank" rel="noopener"><span class="pier-link__label">WhatsApp</span><span class="pier-link__value">+62 882-9323-7643</span><span class="pier-link__arr" aria-hidden="true">&#8599;</span></a>
-            <a class="pier-link" href="https://www.behance.net/shatyagian1/projects" target="_blank" rel="noopener"><span class="pier-link__label">Behance</span><span class="pier-link__value">shatyagian1</span><span class="pier-link__arr" aria-hidden="true">&#8599;</span></a>
-            <a class="pier-link" href="https://www.linkedin.com/in/shatya-gian-harana-suranto" target="_blank" rel="noopener"><span class="pier-link__label">LinkedIn</span><span class="pier-link__value">Profile</span><span class="pier-link__arr" aria-hidden="true">&#8599;</span></a>
-            <a class="pier-link" href="assets/documents/CV-Shatya-Gian-Harana-Suranto-2026.pdf" target="_blank" rel="noopener"><span class="pier-link__label">Resume</span><span class="pier-link__value">Open PDF</span><span class="pier-link__arr" aria-hidden="true">&#8599;</span></a>
-            <a class="pier-link" href="https://www.instagram.com/mkg_indonesia/" target="_blank" rel="noopener"><span class="pier-link__label">Recent work</span><span class="pier-link__value">@mkg_indonesia</span><span class="pier-link__arr" aria-hidden="true">&#8599;</span></a>
-          </div>
+        <h2 class="stop__title" id="contact-title">Let&rsquo;s make something <em>people remember.</em></h2>
+        <p class="stop__formula">your idea <span aria-hidden="true">&rarr;</span> a visual that lands</p>
+        <p class="stop__body">A video, a campaign, a brand that needs a visual voice &mdash; I&rsquo;d love to hear about it.</p>
+        <div class="stop__actions">
+          <button class="card-btn" type="button" data-sheet="contact">Open the shore</button>
+          <button class="card-btn card-btn--ghost" type="button" data-room="contact">Step inside</button>
+        </div>
+        <a class="next" href="#credits" data-tour-next>Finally: the credits <span aria-hidden="true">&darr;</span></a>
+      </article>
+    </section>
 
-          <form class="contact-form reveal" id="contact-form" data-analytics-form method="post" action="/api/contact" aria-labelledby="contact-form-title">
+    <!-- CREDITS / LIST STOP -->
+    <section class="stop credits" id="credits" data-stop="credits" data-side="r" aria-labelledby="credits-title">
+      <div class="credits__inner">
+        <div class="credits__head">
+          <p class="stop__kicker">All the work</p>
+          <h2 class="credits__title" id="credits-title">Every island, <em>listed.</em></h2>
+          <p class="credits__dek">The chart in plain words &mdash; for quick scanning, slow connections, or when you just want the links.</p>
+        </div>
+        <div class="credits__top">
+          <div class="credit-map" id="credit-map" aria-hidden="true"></div>
+          <div class="credit-summary">
+            <p class="credit-tally" id="credit-tally">Visited 1 of 9 islands</p>
+            <p class="credit-coasts" id="credit-coasts">Video &middot; Design &middot; Print &middot; Results</p>
+            <button class="card-btn card-btn--ghost" type="button" data-mode-switch="chart">Back to the chart</button>
+          </div>
+        </div>
+        <div class="credits__grid">
+          <div class="credits__col">
+            <h3 class="credits__group">Video</h3>
+            <ul class="credits__list">
+              <li><button class="credits__item" type="button" data-project="teaser"><span>Teaser Presimposium</span><span class="credits__meta">featured cut</span></button></li>
+              <li><button class="credits__item" type="button" data-project="teaserAbout1"><span>Teaser Presimposium / cut 01</span><span class="credits__meta">teaser</span></button></li>
+              <li><button class="credits__item" type="button" data-project="teaserAbout2"><span>Teaser Presimposium / cut 02</span><span class="credits__meta">teaser</span></button></li>
+              <li><button class="credits__item" type="button" data-project="recap1"><span>Video Recap 01</span><span class="credits__meta">short-form</span></button></li>
+              <li><button class="credits__item" type="button" data-project="recap2"><span>Video Recap 02</span><span class="credits__meta">short-form</span></button></li>
+              <li><button class="credits__item" type="button" data-project="recap3"><span>Video Recap 03</span><span class="credits__meta">short-form</span></button></li>
+              <li><button class="credits__item" type="button" data-project="vid5"><span>AI Promotion 01</span><span class="credits__meta">short-form</span></button></li>
+              <li><button class="credits__item" type="button" data-project="vid6"><span>AI Promotion 02</span><span class="credits__meta">short-form</span></button></li>
+              <li><button class="credits__item" type="button" data-project="vid7"><span>AI Promotion 03</span><span class="credits__meta">short-form</span></button></li>
+              <li><button class="credits__item" type="button" data-project="teaser2"><span>Teaser Presimposium 2</span><span class="credits__meta">cinematic</span></button></li>
+              <li><a class="credits__item" href="https://youtu.be/Nr9gobMHl2A?si=lGM7P5-KUnNgFOkK" target="_blank" rel="noopener"><span>Film Assistant &mdash; YouTube</span><span class="credits__meta">on set &#8599;</span></a></li>
+            </ul>
+          </div>
+          <div class="credits__col">
+            <h3 class="credits__group">Design &amp; print</h3>
+            <ul class="credits__list">
+              <li><button class="credits__item" type="button" data-sheet="design"><span>Marketplace Visual</span><span class="credits__meta">campaign</span></button></li>
+              <li><button class="credits__item" type="button" data-sheet="design"><span>Visual Cetak</span><span class="credits__meta">print layout</span></button></li>
+              <li><button class="credits__item" type="button" data-sheet="design"><span>Event ISID 2026</span><span class="credits__meta">event visual</span></button></li>
+              <li><button class="credits__item" type="button" data-sheet="design"><span>Automation Chat</span><span class="credits__meta">DM flow</span></button></li>
+              <li><button class="credits__item" type="button" data-sheet="catalog"><span>Maklon Catalog (12 pages)</span><span class="credits__meta">editorial</span></button></li>
+            </ul>
+            <h3 class="credits__group">Results &amp; background</h3>
+            <ul class="credits__list">
+              <li><a class="credits__item" href="performance.html"><span>Instagram Performance Page</span><span class="credits__meta">full IPK &#8599;</span></a></li>
+              <li><button class="credits__item" type="button" data-sheet="experience"><span>Experience &amp; tools</span><span class="credits__meta">2021&ndash;now</span></button></li>
+              <li><a class="credits__item" href="assets/documents/CV-Shatya-Gian-Harana-Suranto-2026.pdf" target="_blank" rel="noopener"><span>CV / Resume PDF</span><span class="credits__meta">open &#8599;</span></a></li>
+            </ul>
+          </div>
+          <div class="credits__col">
+            <h3 class="credits__group">Find me</h3>
+            <ul class="credits__list">
+              <li><a class="credits__item" href="mailto:shatyagian@gmail.com"><span>shatyagian@gmail.com</span><span class="credits__meta">email</span></a></li>
+              <li><a class="credits__item" href="https://wa.me/6288293237643" target="_blank" rel="noopener"><span>WhatsApp</span><span class="credits__meta">+62 882-9323-7643</span></a></li>
+              <li><a class="credits__item" href="https://www.behance.net/shatyagian1/projects" target="_blank" rel="noopener"><span>Behance</span><span class="credits__meta">shatyagian1 &#8599;</span></a></li>
+              <li><a class="credits__item" href="https://www.linkedin.com/in/shatya-gian-harana-suranto" target="_blank" rel="noopener"><span>LinkedIn</span><span class="credits__meta">profile &#8599;</span></a></li>
+              <li><a class="credits__item" href="https://www.instagram.com/mkg_indonesia/" target="_blank" rel="noopener"><span>@mkg_indonesia</span><span class="credits__meta">recent work &#8599;</span></a></li>
+            </ul>
+            <div class="credits__note">
+              <p>Made by Shatya Gian in Jakarta. The chart is drawn in code; the work is real.</p>
+              <p class="credits__copy">&copy; 2026 Shatya Gian Harana Suranto.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ROOM OVERLAY -->
+  <div class="room" id="room" hidden aria-label="Inside the island">
+    <div class="room__top">
+      <p class="room__place" id="room-place">Inside</p>
+      <button class="room__out" type="button" id="room-out">Step outside</button>
+    </div>
+    <p class="room__line" id="room-line"></p>
+    <div class="room-tags" id="roomTags" aria-label="Things in the room"></div>
+    <div class="say" id="say" hidden role="status" aria-live="polite"><p></p><div class="say-acts" hidden></div><i aria-hidden="true"></i></div>
+    <button class="acttip" id="actTip" type="button" hidden>Move closer <b>WASD</b></button>
+    <p class="room-hint">WASD or arrows to move &middot; drag to look &middot; tap a labelled object</p>
+  </div>
+
+  <!-- READING SHEET -->
+  <div class="sheet" id="sheet" hidden role="dialog" aria-modal="false" aria-label="Reading">
+    <div class="wrap">
+      <div class="top">
+        <p class="sheet__crumb" id="sheet-crumb">Island</p>
+        <button class="sheet__close" type="button" id="sheet-close">Close</button>
+      </div>
+      <div class="body">
+        <div class="sheet-dynamic" id="sheet-dynamic"></div>
+        <div class="contact-slot" id="contact-slot">
+          <form class="contact-form" id="contact-form" data-analytics-form method="post" action="/api/contact" aria-labelledby="contact-form-title">
             <div class="contact-form__head">
               <h3 id="contact-form-title">Atau titip pesan singkat</h3>
               <p>Tanpa email keluar. Pilih mana yang boleh disimpan.</p>
@@ -455,75 +422,35 @@
             </div>
           </form>
         </div>
-      </div>
-    </section>
-
-    <!-- CREDITS / LIST VIEW -->
-    <section class="credits" id="credits" aria-labelledby="credits-title">
-      <div class="credits__inner">
-        <div class="credits__head">
-          <p class="stop__kicker">All the work</p>
-          <h2 class="credits__title" id="credits-title">Every island, <em>listed.</em></h2>
-          <p class="credits__dek">The chart in plain words &mdash; for quick scanning, slow connections, or when you just want the links.</p>
-        </div>
-        <div class="credits__grid">
-          <div class="credits__col">
-            <h3 class="credits__group">Video</h3>
-            <ul class="credits__list">
-              <li><button class="credits__item" type="button" data-project="teaser"><span>Teaser Presimposium</span><span class="credits__meta">featured cut</span></button></li>
-              <li><button class="credits__item" type="button" data-project="teaserAbout1"><span>Teaser Presimposium / cut 01</span><span class="credits__meta">teaser</span></button></li>
-              <li><button class="credits__item" type="button" data-project="teaserAbout2"><span>Teaser Presimposium / cut 02</span><span class="credits__meta">teaser</span></button></li>
-              <li><button class="credits__item" type="button" data-project="recap1"><span>Video Recap 01</span><span class="credits__meta">short-form</span></button></li>
-              <li><button class="credits__item" type="button" data-project="recap2"><span>Video Recap 02</span><span class="credits__meta">short-form</span></button></li>
-              <li><button class="credits__item" type="button" data-project="recap3"><span>Video Recap 03</span><span class="credits__meta">short-form</span></button></li>
-              <li><button class="credits__item" type="button" data-project="vid5"><span>AI Promotion 01</span><span class="credits__meta">short-form</span></button></li>
-              <li><button class="credits__item" type="button" data-project="vid6"><span>AI Promotion 02</span><span class="credits__meta">short-form</span></button></li>
-              <li><button class="credits__item" type="button" data-project="vid7"><span>AI Promotion 03</span><span class="credits__meta">short-form</span></button></li>
-              <li><button class="credits__item" type="button" data-project="teaser2"><span>Teaser Presimposium 2</span><span class="credits__meta">cinematic</span></button></li>
-              <li><a class="credits__item" href="https://youtu.be/Nr9gobMHl2A?si=lGM7P5-KUnNgFOkK" target="_blank" rel="noopener"><span>Film Assistant &mdash; YouTube</span><span class="credits__meta">on set &#8599;</span></a></li>
-            </ul>
-          </div>
-          <div class="credits__col">
-            <h3 class="credits__group">Design &amp; print</h3>
-            <ul class="credits__list">
-              <li><button class="credits__item" type="button" data-goto="design"><span>Marketplace Visual</span><span class="credits__meta">campaign</span></button></li>
-              <li><button class="credits__item" type="button" data-goto="design"><span>Visual Cetak</span><span class="credits__meta">print layout</span></button></li>
-              <li><button class="credits__item" type="button" data-goto="design"><span>Event ISID 2026</span><span class="credits__meta">event visual</span></button></li>
-              <li><button class="credits__item" type="button" data-goto="design"><span>Automation Chat</span><span class="credits__meta">DM flow</span></button></li>
-              <li><button class="credits__item" type="button" data-goto="catalog"><span>Maklon Catalog (12 pages)</span><span class="credits__meta">editorial</span></button></li>
-            </ul>
-            <h3 class="credits__group">Results &amp; background</h3>
-            <ul class="credits__list">
-              <li><a class="credits__item" href="performance.html"><span>Instagram Performance Page</span><span class="credits__meta">full IPK &#8599;</span></a></li>
-              <li><button class="credits__item" type="button" data-goto="experience"><span>Experience &amp; tools</span><span class="credits__meta">2020&ndash;now</span></button></li>
-              <li><a class="credits__item" href="assets/documents/CV-Shatya-Gian-Harana-Suranto-2026.pdf" target="_blank" rel="noopener"><span>CV / Resume PDF</span><span class="credits__meta">open &#8599;</span></a></li>
-            </ul>
-          </div>
-          <div class="credits__col">
-            <h3 class="credits__group">Find me</h3>
-            <ul class="credits__list">
-              <li><a class="credits__item" href="mailto:shatyagian@gmail.com"><span>shatyagian@gmail.com</span><span class="credits__meta">email</span></a></li>
-              <li><a class="credits__item" href="https://wa.me/6288293237643" target="_blank" rel="noopener"><span>WhatsApp</span><span class="credits__meta">+62 882-9323-7643</span></a></li>
-              <li><a class="credits__item" href="https://www.behance.net/shatyagian1/projects" target="_blank" rel="noopener"><span>Behance</span><span class="credits__meta">shatyagian1 &#8599;</span></a></li>
-              <li><a class="credits__item" href="https://www.linkedin.com/in/shatya-gian-harana-suranto" target="_blank" rel="noopener"><span>LinkedIn</span><span class="credits__meta">profile &#8599;</span></a></li>
-              <li><a class="credits__item" href="https://www.instagram.com/mkg_indonesia/" target="_blank" rel="noopener"><span>@mkg_indonesia</span><span class="credits__meta">recent work &#8599;</span></a></li>
-            </ul>
-            <div class="credits__note">
-              <p>Made by Shatya Gian in Jakarta. The chart is drawn in code; the work is real.</p>
-              <p class="credits__copy">&copy; 2026 Shatya Gian Harana Suranto.</p>
+        <div class="sheet-catalog" id="sheet-catalog" hidden>
+          <div class="catalog-shell">
+            <div class="catalog-stage" data-catalog>
+              <button class="catalog-arrow" type="button" data-catalog-prev aria-label="Previous catalog page"><span aria-hidden="true">&#8592;</span></button>
+              <div class="catalog-viewport">
+                <div class="catalog-book" id="catalog-book" data-catalog-book></div>
+              </div>
+              <button class="catalog-arrow" type="button" data-catalog-next aria-label="Next catalog page"><span aria-hidden="true">&#8594;</span></button>
+            </div>
+            <div class="catalog-toolbar">
+              <p class="catalog-status" data-catalog-status>Pages 1&ndash;2 of 12</p>
+              <div class="catalog-dots" data-catalog-dots aria-label="Catalog pages"></div>
             </div>
           </div>
         </div>
       </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="footer__inner">
-      <p class="footer__brand">Shatya Gian <span>/ Creative Digital Marketing</span></p>
-      <p class="footer__back"><a href="#top" data-goto="home">Back to the top &uarr;</a></p>
     </div>
-  </footer>
+  </div>
+
+  <!-- SMALL PREVIEW -->
+  <div class="peek" id="peek" hidden role="dialog" aria-modal="false" aria-labelledby="peek-title">
+    <button class="peek__close" type="button" id="peek-close" aria-label="Close preview">&times;</button>
+    <p class="peek__thing" id="peek-thing">From the room</p>
+    <h3 id="peek-title"></h3>
+    <p class="peek__line" id="peek-line"></p>
+    <div class="peek__media" id="peek-media"></div>
+    <a class="peek__go" id="peek-go" href="#" target="_blank" rel="noopener" hidden></a>
+    <button class="peek__go" id="peek-mode" type="button" hidden></button>
+  </div>
 
   <!-- VIDEO DIALOG -->
   <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
@@ -540,7 +467,6 @@
     </div>
   </dialog>
 
-  <!-- IMAGE ZOOM -->
   <dialog class="image-zoom" id="image-zoom" aria-label="Image preview">
     <div class="image-zoom__bar">
       <p class="image-zoom__title" id="image-zoom-title">Preview</p>
@@ -551,7 +477,6 @@
     </figure>
   </dialog>
 
-  <!-- CATALOG ZOOM -->
   <dialog class="catalog-zoom" id="catalog-zoom" aria-labelledby="catalog-zoom-title">
     <div class="image-zoom__bar">
       <button class="catalog-arrow" type="button" data-catalog-zoom-prev aria-label="Previous page"><span aria-hidden="true">&#8592;</span></button>
@@ -565,8 +490,8 @@
   </dialog>
 
   <script src="assets/vendor/page-flip.browser.js" defer></script>
-  <script src="sea-data.js?v=1"></script>
-  <script type="module" src="sea-app.js?v=5"></script>
+  <script src="sea-data.js?v=2"></script>
+  <script type="module" src="sea-app.js?v=6"></script>
   <script>
     // Failsafe: never trap the user behind the loader if a module fails.
     window.addEventListener('load', function(){ setTimeout(function(){ var l=document.getElementById('loader'); if(l && !l.classList.contains('is-done')){ l.classList.add('is-done'); document.body.classList.remove('loading'); } }, 4500); });
