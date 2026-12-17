@@ -775,11 +775,17 @@ body.mode-list .stop__card { backdrop-filter: none; }
 .sea-labels { z-index: 6 !important; }
 body.mode-tour .sea-labels { z-index: 6 !important; }
 
-/* mobile: in chart/helm modes give canvas full control */
+/* mobile: in chart/helm modes keep map dominant; show only active card as overlay */
 @media (max-width: 800px) {
-  body.mode-chart .tour, body.mode-helm .tour { display: none; }
   body.mode-chart .hero, body.mode-helm .hero { min-height: 100svh; }
-  body.mode-chart .hero__inner, body.mode-helm .hero__inner { opacity: 0; }
+  body.mode-chart .hero__inner, body.mode-helm .hero__inner { opacity: 0; pointer-events: none; }
+  body.mode-chart .tour .stop, body.mode-helm .tour .stop { min-height: 0; padding: 0; }
+  body.mode-chart .tour .stop__card, body.mode-helm .tour .stop__card {
+    position: fixed; left: 12px; right: 12px; bottom: 88px; top: auto;
+    max-height: 52svh; overflow: auto; margin: 0; z-index: 40;
+  }
+  body.mode-chart .tour .stop:not(.is-active) .stop__card,
+  body.mode-helm .tour .stop:not(.is-active) .stop__card { display: none; }
 }
 
 body.mode-list .sea-labels, body.webgl-off .sea-labels { display: none !important; }
@@ -794,3 +800,76 @@ body.nav-open .sea-labels { display: none !important; }
 body.mode-chart .sea-stage, body.mode-helm .sea-stage { pointer-events: auto; }
 body.mode-chart, body.mode-helm { cursor: grab; }
 body.mode-helm.dragging, body.mode-chart.dragging { cursor: grabbing; }
+
+/* Island-reveal behavior: show card only for the active island/stop (Ming-style tour) */
+body.mode-tour .stop .stop__card {
+  opacity: 0;
+  transform: translateY(18px) scale(.985);
+  pointer-events: none;
+  transition: opacity .45s ease, transform .45s ease;
+}
+body.mode-tour .stop.is-active .stop__card,
+body.mode-tour .stop:focus-within .stop__card {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+/* keep cards as sticky panels while their island section is in view */
+@media (min-width: 801px) {
+  body.mode-tour .tour .stop { min-height: 135svh; align-items: flex-start; }
+  body.mode-tour .stop .stop__card {
+    position: sticky;
+    top: calc(var(--mast-h) + 22px);
+  }
+  body.mode-tour #catalog.stop { min-height: 150svh; }
+}
+/* chart/helm: only active island card appears as an overlay */
+body.mode-chart .stop .stop__card,
+body.mode-helm .stop .stop__card {
+  opacity: 0;
+  transform: translateY(14px) scale(.985);
+  pointer-events: none !important;
+  transition: opacity .35s ease, transform .35s ease;
+}
+body.mode-chart .stop.is-active .stop__card,
+body.mode-helm .stop.is-active .stop__card {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto !important;
+}
+@media (min-width: 801px) {
+  body.mode-chart .tour .stop,
+  body.mode-helm .tour .stop { min-height: 100svh; }
+  body.mode-chart .stop .stop__card,
+  body.mode-helm .stop .stop__card {
+    position: fixed;
+    right: clamp(20px, 4vw, 56px);
+    top: calc(var(--mast-h) + 20px);
+    max-height: calc(100svh - var(--mast-h) - 40px);
+    overflow: auto;
+    margin: 0;
+    z-index: 40;
+  }
+}
+/* list mode always shows everything */
+body.mode-list .stop .stop__card {
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: auto !important;
+  position: relative !important;
+  top: auto !important;
+  right: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+@media (max-width: 800px) {
+  body.mode-tour .stop .stop__card,
+  body.mode-chart .stop .stop__card,
+  body.mode-helm .stop .stop__card {
+    position: relative;
+    top: auto;
+    right: auto;
+    max-height: none;
+    overflow: visible;
+  }
+}

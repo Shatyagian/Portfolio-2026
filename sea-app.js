@@ -183,9 +183,14 @@
     const norm = id === "top" ? "home" : (id === "catalog-stop" ? "catalog" : id);
     const el = stopMap.get(norm) || (norm === "home" ? $("#top") : null) || document.getElementById(id);
     if (state.mode === "list") setMode("tour", { keepScroll: true });
-    if (state.mode !== "tour" && state.mode !== "chart" && state.mode !== "helm") setMode("tour", { keepScroll: true });
     if (el) {
-      if (state.mode === "chart" || state.mode === "helm") {
+      if (state.mode === "chart") {
+        // In chart mode, reveal this island's card as an overlay without leaving the map.
+        setActiveStop(norm);
+        return;
+      }
+      if (state.mode === "helm") {
+        // From helm, jump into tour and scroll to the island card.
         setMode("tour", { keepScroll: true, scrollTo: norm });
       } else {
         scrollToEl(el, !!userInitiated);
@@ -1075,7 +1080,9 @@
       el.style.left = x + "px";
       el.style.top = y + "px";
       const active = state.activeStop === isl.id;
-      el.style.opacity = (show && onScreen) ? (active ? "1" : "0.78") : "0";
+      const near = (state.mode === "helm") && helm.pos.distanceTo(isl.pos) < (isl.radius + 12);
+      const dim = (state.mode === "chart" || state.mode === "helm") && !active && !near;
+      el.style.opacity = (show && onScreen) ? (active ? "1" : (dim ? "0.42" : "0.78")) : "0";
       el.style.background = active ? "#14204F" : "rgba(251,250,247,.9)";
       el.style.color = active ? "#F4F5F6" : "#14204F";
       el.style.pointerEvents = (show && onScreen) ? "auto" : "none";
