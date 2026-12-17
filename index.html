@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="format-detection" content="telephone=no">
   <meta name="google-site-verification" content="8ztjIErGUzueqQNlTT-L17DI4gqG67p1E7c6Yp6AlmI">
-  <title>Shatya Gian | Video Editor & Graphic Designer Portfolio</title>
-  <meta name="description" content="Portfolio of Shatya Gian Harana Suranto, a Jakarta-based video editor and graphic designer. Explore video work, graphic design, a product catalog, and Instagram results — presented as a living sea chart.">
+  <title>Shatya Gian | Video Editor &amp; Graphic Designer Portfolio</title>
+  <meta name="description" content="Portfolio of Shatya Gian Harana Suranto, a Jakarta-based video editor and graphic designer working across video editing, graphic design, catalog work, and measured Instagram results.">
   <meta name="author" content="Shatya Gian Harana Suranto">
   <meta name="keywords" content="video editor portfolio, graphic designer Jakarta, creative digital marketing, motion graphics, short-form video, visual designer, Shatya Gian">
-  <meta name="theme-color" content="#F4F5F6">
+  <meta name="theme-color" content="#0E151D">
   <link rel="icon" type="image/png" href="assets/images/catalog.png">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
   <link rel="canonical" href="https://shatyagianproject.vercel.app/">
@@ -18,16 +18,16 @@
   <meta property="og:site_name" content="Shatya Gian Portfolio">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://shatyagianproject.vercel.app/">
-  <meta property="og:title" content="Shatya Gian | Video Editor & Graphic Designer Portfolio">
-  <meta property="og:description" content="A sea-chart portfolio of video editing, graphic design, catalog work, and measured Instagram results.">
+  <meta property="og:title" content="Shatya Gian | Video Editor &amp; Graphic Designer Portfolio">
+  <meta property="og:description" content="Video editing, graphic design, catalog work, and measured Instagram results by Shatya Gian.">
   <meta property="og:image" content="https://shatyagianproject.vercel.app/assets/images/img-001.webp">
   <meta property="og:image:type" content="image/webp">
   <meta property="og:image:width" content="1024">
   <meta property="og:image:height" content="1536">
   <meta property="og:image:alt" content="Shatya Gian Harana Suranto portfolio">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Shatya Gian | Video Editor & Graphic Designer Portfolio">
-  <meta name="twitter:description" content="Video editing, graphic design, and measured Instagram results — on a living sea chart.">
+  <meta name="twitter:title" content="Shatya Gian | Video Editor &amp; Graphic Designer Portfolio">
+  <meta name="twitter:description" content="Video editing, graphic design, and measured Instagram results.">
   <meta name="twitter:image" content="https://shatyagianproject.vercel.app/assets/images/img-001.webp">
   <meta name="twitter:image:alt" content="Shatya Gian Harana Suranto portfolio">
   <script type="application/ld+json">
@@ -39,417 +39,300 @@
     ]
   }
   </script>
-  <link rel="preload" href="assets/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="sea.css?v=7">
+  <link rel="stylesheet" href="studio.css?v=1">
   <script src="analytics.js?v=1" defer></script>
-  <script type="importmap">
-    { "imports": { "three": "./assets/vendor/three/three.module.min.js" } }
-  </script>
 </head>
-<body class="sea-page" data-mode="intro">
+<body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- LOADER: a small deck of island cards shuffles while the chart is prepared -->
-  <div class="loader" id="loader" aria-label="Preparing the chart" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-    <div class="deck" id="deck" aria-hidden="true"></div>
-    <p class="loader__cap">Charting the work <span>&middot;</span> <span id="loader-pct">0</span>%</p>
+  <!-- LOADER -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__top">
+      <p class="loader__logo">Shatya&nbsp;Gian</p>
+      <p class="loader__meta">Video Editing, Graphic Design<br>and Digital Marketing</p>
+    </div>
+    <div class="loader__bottom">
+      <p class="loader__count"><span id="loader-count">000</span><span class="loader__suffix">%</span></p>
+      <p class="loader__meta">EST &mdash; 2020</p>
+    </div>
+    <div class="loader__bar"><i id="loader-fill"></i></div>
   </div>
 
-  <!-- Fixed sea canvas -->
-  <div class="sea-stage" id="sea-stage" aria-hidden="true">
-    <canvas class="sea-canvas" id="sea-canvas"></canvas>
-    <div class="sea-vignette"></div>
-    <div class="sea-grain"></div>
-  </div>
+  <div class="cursor-pill" id="cursor-pill" aria-hidden="true">View</div>
 
-  <header class="mast" id="mast">
-    <a class="mast__brand" href="#top" data-goto="home" aria-label="Shatya Gian home">
-      <span class="mast__name">Shatya Gian</span>
-      <span class="mast__role">Creative Digital Marketing</span>
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#top" aria-label="Shatya Gian — home">
+      <span class="nav__word">Shatya Gian</span>
+      <span class="nav__mark" aria-hidden="true">SG</span>
     </a>
-    <div class="mast__where">
-      <p id="where" aria-live="polite">Home waters</p>
-      <p id="tally">Visited 1 of 9 islands</p>
+    <div class="nav__middle" id="nav-middle" aria-hidden="true">
+      <p class="nav__layer nav__layer--desc">
+        <span>Video Editing, Graphic Design</span>
+        <span>and Digital Marketing</span>
+      </p>
+      <p class="nav__layer nav__layer--contact">
+        <span>shatyagian@gmail.com</span>
+        <span>+62 882-9323-7643</span>
+      </p>
     </div>
-    <div class="mast__right">
-      <span class="mast__status"><i aria-hidden="true"></i>Available for work</span>
-      <button class="mast__menu" id="menu-toggle" type="button" aria-expanded="false" aria-controls="chart-menu">
-        <span class="mast__menu-label" id="menu-toggle-label">Index</span>
-      </button>
-    </div>
+    <button class="nav__burger" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
   </header>
 
-  <div class="chart-menu" id="chart-menu" aria-hidden="true">
-    <div class="chart-menu__inner">
-      <p class="chart-menu__eyebrow">The chart</p>
-      <ol class="chart-menu__list" id="chart-menu-list"></ol>
-      <div class="chart-menu__foot">
-        <a class="chart-menu__mail" href="mailto:shatyagian@gmail.com">shatyagian@gmail.com</a>
-        <p class="chart-menu__place">Jakarta, Indonesia</p>
+  <!-- MENU -->
+  <div class="menu" id="menu" aria-hidden="true">
+    <div class="menu__grid">
+      <div class="menu__info">
+        <div class="menu__group">
+          <a href="https://www.instagram.com/mkg_indonesia/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.linkedin.com/in/shatya-gian-harana-suranto" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://www.behance.net/shatyagian1/projects" target="_blank" rel="noopener">Behance</a>
+        </div>
+        <div class="menu__group">
+          <p>Jakarta,<br>Indonesia</p>
+        </div>
+        <div class="menu__group">
+          <a href="mailto:shatyagian@gmail.com">shatyagian@gmail.com</a>
+          <a href="https://wa.me/6288293237643" target="_blank" rel="noopener">+62 882-9323-7643</a>
+        </div>
       </div>
+      <nav class="menu__nav" aria-label="Sections">
+        <div class="menu__item"><span class="menu__num">01</span><a href="#top">Home</a></div>
+        <div class="menu__item"><span class="menu__num">02</span><a href="#work">Work</a></div>
+        <div class="menu__item"><span class="menu__num">03</span><a href="#about">About</a></div>
+        <div class="menu__item"><span class="menu__num">04</span><a href="#studio">Studio</a></div>
+        <div class="menu__item"><span class="menu__num">05</span><a href="#contact">Contact</a></div>
+      </nav>
     </div>
+    <div class="menu__clients" id="menu-clients" aria-hidden="true"></div>
   </div>
 
-  <ol class="marks" id="marks" aria-label="The stops"></ol>
-  <div class="pbar" id="pbar" aria-hidden="true"><i></i></div>
-  <div class="chart-read" id="chartRead" hidden role="status" aria-live="polite"><b class="cr-n"></b><span class="cr-d"></span></div>
-  <div class="arrive" id="arrive" aria-hidden="true"><span class="t"></span></div>
-
-  <div class="hud" id="hud" aria-hidden="true">
-    <div class="hud__progress" id="hud-progress">
-      <span class="hud__progress-dot" id="hud-dot"></span>
-      <span class="hud__progress-text"><span id="hud-visited">1</span> / <span id="hud-total">9</span> islands</span>
-    </div>
-    <div class="hud__compass" id="hud-compass" aria-hidden="true">
-      <span class="hud__compass-n">N</span>
-      <span class="hud__compass-ring"><i id="compass-needle"></i></span>
-    </div>
+  <!-- HERO RAIL -->
+  <div class="hero-rail" aria-label="Social links">
+    <a href="https://www.instagram.com/mkg_indonesia/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.linkedin.com/in/shatya-gian-harana-suranto" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://www.behance.net/shatyagian1/projects" target="_blank" rel="noopener">Behance</a>
   </div>
-
-  <div class="flags" id="flags" aria-label="Elsewhere">
-    <a class="flag flag--be" href="https://www.behance.net/shatyagian1/projects" target="_blank" rel="noopener" aria-label="Behance (opens in a new tab)"><b>Be</b></a>
-    <a class="flag flag--in" href="https://www.linkedin.com/in/shatya-gian-harana-suranto" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><b>In</b></a>
-    <a class="flag flag--ig" href="https://www.instagram.com/mkg_indonesia/" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)"><b>Ig</b></a>
-  </div>
-
-  <svg class="steer" id="steer" aria-hidden="true" viewBox="-40 -40 80 80">
-    <line y1="-28" y2="28"></line>
-    <circle class="drop" r="20"></circle>
-    <circle class="dot" r="5"></circle>
-    <circle class="knob" r="13"></circle>
-  </svg>
-  <div class="regions" id="regions" aria-hidden="true">
-    <span>Home waters</span><span>The cutting channel</span><span>Short-form shallows</span><span>The design coast</span><span>The measuring light</span>
-  </div>
-
-  <nav class="dock" id="dock" aria-label="Ways to look">
-    <button class="dock__btn" data-mode="tour" type="button" aria-pressed="false">Tour</button>
-    <button class="dock__btn is-active" data-mode="chart" type="button" aria-pressed="true">Chart</button>
-    <button class="dock__btn" data-mode="helm" type="button" aria-pressed="false">Helm</button>
-    <button class="dock__btn" data-mode="list" type="button" aria-pressed="false">List</button>
-    <button class="dock__btn dock__btn--out" data-mode="out" type="button" hidden>Outside</button>
-  </nav>
-
-  <p class="helm-hint" id="helm-hint" aria-live="polite">Drag or use arrow keys to steer. Click an island to approach it.</p>
-  <button class="helm-land" id="helm-land" type="button" hidden>Step ashore</button>
 
   <main id="main">
-    <!-- INTRO: islands first, no card -->
-    <section class="hero stop" id="top" data-stop="home" data-side="r" aria-labelledby="hero-title">
-      <p class="who" hidden>This is Shatya&rsquo;s portfolio.</p>
-      <div class="hd">
-        <h1 id="hero-title">This is <span>Shatya&rsquo;s</span> <em>portfolio.</em></h1>
-        <p>Video editor &amp; graphic designer &mdash; nine stops on one living sea chart.</p>
+    <!-- HERO -->
+    <section class="hero" id="top" aria-labelledby="hero-heading">
+      <h1 class="sr-only" id="hero-heading">Shatya Gian — Video Editing, Graphic Design and Digital Marketing, Jakarta.</h1>
+      <p class="wordmark" id="wordmark" role="img" aria-label="Shatya Gian"><span>S</span><span>h</span><span>a</span><span>t</span><span>y</span><span>a</span><span class="wm-space">&nbsp;</span><span>G</span><span>i</span><span>a</span><span>n</span></p>
+      <div class="hero__row">
+        <p class="hero__est">EST &mdash; 2020</p>
+        <p class="hero__socials">
+          <a href="https://www.instagram.com/mkg_indonesia/" target="_blank" rel="noopener">Insta.</a>
+          <a href="https://www.linkedin.com/in/shatya-gian-harana-suranto" target="_blank" rel="noopener">LinkedIn.</a>
+          <a href="https://www.behance.net/shatyagian1/projects" target="_blank" rel="noopener">Behance.</a>
+        </p>
+        <p class="hero__dek">I help brands turn raw footage into stories people feel &mdash; then design the visuals that make them consistent everywhere.</p>
       </div>
-      <div class="hero-bar">
-        <a class="prompt" href="#cinema" data-tour-next>
-          <span class="prompt__arrow" aria-hidden="true">&#8964;</span>
-          <span class="prompt__long">Scroll for the tour</span>
-          <span class="prompt__short">Tour</span>
-        </a>
-        <button class="hero-link" type="button" data-mode-switch="chart">Open the chart</button>
-        <button class="hero-link" type="button" data-mode-switch="list">See all in a list</button>
-      </div>
-      <div class="tags" aria-label="Nearby islands">
-        <a href="#cinema" data-goto="cinema"><b>Cinema hut</b></a>
-        <a href="#shorts" data-goto="shorts"><b>Short-form reef</b></a>
-        <a href="#design" data-goto="design"><b>Design coast</b></a>
-      </div>
+      <a class="scroll-arrow" id="scroll-arrow" href="#work" aria-label="Scroll to work">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </section>
+
+    <section class="hero-media" aria-label="Featured media">
+      <button class="hero-frame" id="hero-frame" type="button" data-project="teaser" aria-label="Play featured teaser video">
+        <img src="assets/images/img-001.webp?v=2" alt="Shatya Gian at a dental industry event" fetchpriority="high">
+        <span class="hero-frame__cap">Presimposium Semarang &mdash; on set · play the teaser</span>
+      </button>
+    </section>
+
+    <!-- CLIENTS -->
+    <section class="logos" aria-label="Clients and collaborations">
+      <div class="logos__track" id="logos-track"></div>
+    </section>
+
+    <!-- INTRO -->
+    <section class="intro padding-global rv" aria-labelledby="intro-heading">
+      <h2 class="sr-only" id="intro-heading">Introduction</h2>
+      <p class="intro__text"><span>Shatya Gian</span> &mdash; a creative ally for brands that need video, design and marketing to feel like one voice. I work alongside teams to understand the challenge, shape the idea, and help it move forward.</p>
+      <a class="btn-outline" href="#about"><span>About me</span><svg class="btn-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </section>
+
+    <!-- WORK -->
+    <section class="section work padding-global" id="work" aria-labelledby="work-heading">
+      <p class="eyebrow rv">Work</p>
+      <h2 class="section-title rv" id="work-heading">Selected work across video, design and print.</h2>
+      <div class="work-grid" id="work-grid"></div>
       <noscript>
-        <div class="nojs">
-          <p>The sea chart needs JavaScript. Without it, the work is listed at the end of this page.</p>
-          <p><a href="mailto:shatyagian@gmail.com">shatyagian@gmail.com</a> &middot; <a href="assets/documents/CV-Shatya-Gian-Harana-Suranto-2026.pdf">R&eacute;sum&eacute; PDF</a> &middot; <a href="performance.html">Performance page</a></p>
-        </div>
+        <ul class="noscript-list">
+          <li>Teaser Presimposium &mdash; conference teaser series for MKG &amp; IPROSIK 2026.</li>
+          <li>Video Recap &amp; AI Promotion &mdash; short-form series for @mkg_indonesia.</li>
+          <li>Marketplace Visual, Visual Cetak, Event ISID 2026, Automation Chat &mdash; graphic design cases.</li>
+          <li>Maklon Catalog &mdash; 12-page product catalog. <a href="performance.html">Instagram results</a> on the performance page.</li>
+        </ul>
       </noscript>
+      <a class="btn-outline rv" href="#contact"><span>Start a project</span><svg class="btn-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </section>
 
-    <!-- TOUR: slim cards, one per island. Media lives in the sheet. -->
-    <div class="tour" id="tour">
-      <section class="stop" id="cinema" data-stop="cinema" data-side="r" aria-labelledby="stop-cinema-title">
-        <article class="stop__card">
-          <p class="stop__num">01 <span>/ 08</span></p>
-          <p class="stop__kicker">Featured film</p>
-          <h2 class="stop__title" id="stop-cinema-title">Teaser <em>Presimposium.</em></h2>
-          <p class="stop__formula">a dental event <span aria-hidden="true">&rarr;</span> a story worth watching</p>
-          <p class="stop__body">A featured cut for a dental-industry conference, shaped to introduce the event with pace, clarity, and a sense of occasion.</p>
-          <div class="stop__actions">
-            <button class="card-btn" type="button" data-sheet="cinema">Open the film sheet</button>
-            <button class="card-btn card-btn--ghost" type="button" data-room="cinema">Step inside</button>
-          </div>
-          <a class="next" href="#shorts" data-tour-next>Next: Short-form reef <span aria-hidden="true">&darr;</span></a>
-        </article>
-      </section>
-
-      <section class="stop" id="shorts" data-stop="shorts" data-side="l" aria-labelledby="stop-shorts-title">
-        <article class="stop__card">
-          <p class="stop__num">02 <span>/ 08</span></p>
-          <p class="stop__kicker">Short-form</p>
-          <h2 class="stop__title" id="stop-shorts-title">Made for <em>the scroll.</em></h2>
-          <p class="stop__formula">one moment <span aria-hidden="true">&rarr;</span> a reel people finish</p>
-          <p class="stop__body">Event recaps and AI promo videos built for pace, rhythm, and the first two seconds.</p>
-          <div class="stop__actions">
-            <button class="card-btn" type="button" data-sheet="shorts">Open the reel shelf</button>
-            <button class="card-btn card-btn--ghost" type="button" data-room="shorts">Step inside</button>
-          </div>
-          <a class="next" href="#cinematic" data-tour-next>Next: Cinematic islets <span aria-hidden="true">&darr;</span></a>
-        </article>
-      </section>
-
-      <section class="stop" id="cinematic" data-stop="cinematic" data-side="r" aria-labelledby="stop-cinematic-title">
-        <article class="stop__card">
-          <p class="stop__num">03 <span>/ 08</span></p>
-          <p class="stop__kicker">Cinematic / on set</p>
-          <h2 class="stop__title" id="stop-cinematic-title">Slower cuts, <em>wider frames.</em></h2>
-          <p class="stop__formula">a room full of people <span aria-hidden="true">&rarr;</span> a film</p>
-          <p class="stop__body">Longer-form work where pacing, mood, and sound do the heavy lifting.</p>
-          <div class="stop__actions">
-            <button class="card-btn" type="button" data-sheet="cinematic">Open the screening hut</button>
-            <button class="card-btn card-btn--ghost" type="button" data-room="cinematic">Step inside</button>
-          </div>
-          <a class="next" href="#design" data-tour-next>Next: Design coast <span aria-hidden="true">&darr;</span></a>
-        </article>
-      </section>
-
-      <section class="stop" id="design" data-stop="design" data-side="l" aria-labelledby="stop-design-title">
-        <article class="stop__card">
-          <p class="stop__num">04 <span>/ 08</span></p>
-          <p class="stop__kicker">Graphic design</p>
-          <h2 class="stop__title" id="stop-design-title">Design that sells <em>the story.</em></h2>
-          <p class="stop__formula">a brand need <span aria-hidden="true">&rarr;</span> a visual system</p>
-          <p class="stop__body">Marketplace visuals, print collateral, event visuals, and automated reply flows &mdash; built to look sharp and work hard.</p>
-          <div class="stop__actions">
-            <button class="card-btn" type="button" data-sheet="design">Open the design studio</button>
-            <button class="card-btn card-btn--ghost" type="button" data-room="design">Step inside</button>
-          </div>
-          <a class="next" href="#catalog" data-tour-next>Next: Catalog house <span aria-hidden="true">&darr;</span></a>
-        </article>
-      </section>
-
-      <section class="stop" id="catalog" data-stop="catalog" data-side="r" aria-labelledby="stop-catalog-title">
-        <article class="stop__card">
-          <p class="stop__num">05 <span>/ 08</span></p>
-          <p class="stop__kicker">Editorial / print</p>
-          <h2 class="stop__title" id="stop-catalog-title">Twelve pages, <em>one system.</em></h2>
-          <p class="stop__formula">products <span aria-hidden="true">&rarr;</span> a catalog people can browse</p>
-          <p class="stop__body">The Maklon catalog for Prima Dental / MKG Indonesia &mdash; layout, typography, and product rhythm built as one system.</p>
-          <div class="stop__actions">
-            <button class="card-btn" type="button" data-sheet="catalog">Open the catalog</button>
-            <button class="card-btn card-btn--ghost" type="button" data-room="catalog">Step inside</button>
-          </div>
-          <a class="next" href="#results" data-tour-next>Next: The lighthouse <span aria-hidden="true">&darr;</span></a>
-        </article>
-      </section>
-
-      <section class="stop" id="results" data-stop="results" data-side="l" aria-labelledby="stop-results-title">
-        <article class="stop__card">
-          <p class="stop__num">06 <span>/ 08</span></p>
-          <p class="stop__kicker">Instagram results</p>
-          <h2 class="stop__title" id="stop-results-title">Attention, <em>measured.</em></h2>
-          <p class="stop__formula">content <span aria-hidden="true">&rarr;</span> measurable growth</p>
-          <p class="stop__body"><strong data-count="118109" data-count-format="comma">118,109</strong> total views in 60 days for @mkg_indonesia.</p>
-          <div class="stop__actions">
-            <button class="card-btn" type="button" data-sheet="results">Open the light room</button>
-            <button class="card-btn card-btn--ghost" type="button" data-room="results">Step inside</button>
-          </div>
-          <a class="next" href="#experience" data-tour-next>Next: The house <span aria-hidden="true">&darr;</span></a>
-        </article>
-      </section>
-
-      <section class="stop" id="experience" data-stop="experience" data-side="r" aria-labelledby="stop-experience-title">
-        <article class="stop__card">
-          <p class="stop__num">07 <span>/ 08</span></p>
-          <p class="stop__kicker">Experience</p>
-          <h2 class="stop__title" id="stop-experience-title">The road <em>so far.</em></h2>
-          <p class="stop__formula">practice <span aria-hidden="true">&rarr;</span> a steady craft</p>
-          <p class="stop__body">A handful of roles that shaped how I think about visuals, stories, and the people who watch them.</p>
-          <div class="stop__actions">
-            <button class="card-btn" type="button" data-sheet="experience">Open the house</button>
-            <button class="card-btn card-btn--ghost" type="button" data-room="experience">Step inside</button>
-          </div>
-          <a class="next" href="#contact" data-tour-next>Last: the shore <span aria-hidden="true">&darr;</span></a>
-        </article>
-      </section>
-    </div>
-
-    <!-- SHORE: the contact card is slim; the form lives in the sheet -->
-    <section class="stop pier" id="contact" data-stop="contact" data-side="l" aria-labelledby="contact-title">
-      <article class="stop__card">
-        <p class="stop__num">The shore</p>
-        <p class="stop__kicker">Contact</p>
-        <h2 class="stop__title" id="contact-title">Let&rsquo;s make something <em>people remember.</em></h2>
-        <p class="stop__formula">your idea <span aria-hidden="true">&rarr;</span> a visual that lands</p>
-        <p class="stop__body">A video, a campaign, a brand that needs a visual voice &mdash; I&rsquo;d love to hear about it.</p>
-        <div class="stop__actions">
-          <button class="card-btn" type="button" data-sheet="contact">Open the shore</button>
-          <button class="card-btn card-btn--ghost" type="button" data-room="contact">Step inside</button>
-        </div>
-        <a class="next" href="#credits" data-tour-next>Finally: the credits <span aria-hidden="true">&darr;</span></a>
-      </article>
+    <!-- SERVICES -->
+    <section class="section services padding-global rv" aria-labelledby="services-heading">
+      <p class="eyebrow" id="services-heading">Our services</p>
+      <p class="services__list" id="services-list"></p>
+      <a class="link-arrow" href="#about">Find out more <span aria-hidden="true">&rarr;</span></a>
     </section>
 
-    <!-- CREDITS / LIST STOP -->
-    <section class="stop credits" id="credits" data-stop="credits" data-side="r" aria-labelledby="credits-title">
-      <div class="credits__inner">
-        <div class="credits__head">
-          <p class="stop__kicker">All the work</p>
-          <h2 class="credits__title" id="credits-title">Every island, <em>listed.</em></h2>
-          <p class="credits__dek">The chart in plain words &mdash; for quick scanning, slow connections, or when you just want the links.</p>
-        </div>
-        <div class="credits__top">
-          <div class="credit-map" id="credit-map" aria-hidden="true"></div>
-          <div class="credit-summary">
-            <p class="credit-tally" id="credit-tally">Visited 1 of 9 islands</p>
-            <p class="credit-coasts" id="credit-coasts">Video &middot; Design &middot; Print &middot; Results</p>
-            <button class="card-btn card-btn--ghost" type="button" data-mode-switch="chart">Back to the chart</button>
-          </div>
-        </div>
-        <div class="credits__grid">
-          <div class="credits__col">
-            <h3 class="credits__group">Video</h3>
-            <ul class="credits__list">
-              <li><button class="credits__item" type="button" data-project="teaser"><span>Teaser Presimposium</span><span class="credits__meta">featured cut</span></button></li>
-              <li><button class="credits__item" type="button" data-project="teaserAbout1"><span>Teaser Presimposium / cut 01</span><span class="credits__meta">teaser</span></button></li>
-              <li><button class="credits__item" type="button" data-project="teaserAbout2"><span>Teaser Presimposium / cut 02</span><span class="credits__meta">teaser</span></button></li>
-              <li><button class="credits__item" type="button" data-project="recap1"><span>Video Recap 01</span><span class="credits__meta">short-form</span></button></li>
-              <li><button class="credits__item" type="button" data-project="recap2"><span>Video Recap 02</span><span class="credits__meta">short-form</span></button></li>
-              <li><button class="credits__item" type="button" data-project="recap3"><span>Video Recap 03</span><span class="credits__meta">short-form</span></button></li>
-              <li><button class="credits__item" type="button" data-project="vid5"><span>AI Promotion 01</span><span class="credits__meta">short-form</span></button></li>
-              <li><button class="credits__item" type="button" data-project="vid6"><span>AI Promotion 02</span><span class="credits__meta">short-form</span></button></li>
-              <li><button class="credits__item" type="button" data-project="vid7"><span>AI Promotion 03</span><span class="credits__meta">short-form</span></button></li>
-              <li><button class="credits__item" type="button" data-project="teaser2"><span>Teaser Presimposium 2</span><span class="credits__meta">cinematic</span></button></li>
-              <li><a class="credits__item" href="https://youtu.be/Nr9gobMHl2A?si=lGM7P5-KUnNgFOkK" target="_blank" rel="noopener"><span>Film Assistant &mdash; YouTube</span><span class="credits__meta">on set &#8599;</span></a></li>
-            </ul>
-          </div>
-          <div class="credits__col">
-            <h3 class="credits__group">Design &amp; print</h3>
-            <ul class="credits__list">
-              <li><button class="credits__item" type="button" data-sheet="design"><span>Marketplace Visual</span><span class="credits__meta">campaign</span></button></li>
-              <li><button class="credits__item" type="button" data-sheet="design"><span>Visual Cetak</span><span class="credits__meta">print layout</span></button></li>
-              <li><button class="credits__item" type="button" data-sheet="design"><span>Event ISID 2026</span><span class="credits__meta">event visual</span></button></li>
-              <li><button class="credits__item" type="button" data-sheet="design"><span>Automation Chat</span><span class="credits__meta">DM flow</span></button></li>
-              <li><button class="credits__item" type="button" data-sheet="catalog"><span>Maklon Catalog (12 pages)</span><span class="credits__meta">editorial</span></button></li>
-            </ul>
-            <h3 class="credits__group">Results &amp; background</h3>
-            <ul class="credits__list">
-              <li><a class="credits__item" href="performance.html"><span>Instagram Performance Page</span><span class="credits__meta">full IPK &#8599;</span></a></li>
-              <li><button class="credits__item" type="button" data-sheet="experience"><span>Experience &amp; tools</span><span class="credits__meta">2021&ndash;now</span></button></li>
-              <li><a class="credits__item" href="assets/documents/CV-Shatya-Gian-Harana-Suranto-2026.pdf" target="_blank" rel="noopener"><span>CV / Resume PDF</span><span class="credits__meta">open &#8599;</span></a></li>
-            </ul>
-          </div>
-          <div class="credits__col">
-            <h3 class="credits__group">Find me</h3>
-            <ul class="credits__list">
-              <li><a class="credits__item" href="mailto:shatyagian@gmail.com"><span>shatyagian@gmail.com</span><span class="credits__meta">email</span></a></li>
-              <li><a class="credits__item" href="https://wa.me/6288293237643" target="_blank" rel="noopener"><span>WhatsApp</span><span class="credits__meta">+62 882-9323-7643</span></a></li>
-              <li><a class="credits__item" href="https://www.behance.net/shatyagian1/projects" target="_blank" rel="noopener"><span>Behance</span><span class="credits__meta">shatyagian1 &#8599;</span></a></li>
-              <li><a class="credits__item" href="https://www.linkedin.com/in/shatya-gian-harana-suranto" target="_blank" rel="noopener"><span>LinkedIn</span><span class="credits__meta">profile &#8599;</span></a></li>
-              <li><a class="credits__item" href="https://www.instagram.com/mkg_indonesia/" target="_blank" rel="noopener"><span>@mkg_indonesia</span><span class="credits__meta">recent work &#8599;</span></a></li>
-            </ul>
-            <div class="credits__note">
-              <p>Made by Shatya Gian in Jakarta. The chart is drawn in code; the work is real.</p>
-              <p class="credits__copy">&copy; 2026 Shatya Gian Harana Suranto.</p>
-            </div>
-          </div>
-        </div>
+    <!-- ABOUT -->
+    <section class="section about padding-global" id="about" aria-labelledby="about-heading">
+      <p class="eyebrow rv">About</p>
+      <h2 class="section-title rv" id="about-heading">I believe good work makes something clearer, braver and better.</h2>
+      <div class="about__grid rv">
+        <figure><img src="assets/images/img-001.webp?v=2" alt="Shatya Gian at a dental industry event" loading="lazy"></figure>
+        <figure><img src="assets/images/img-033.webp" alt="3D booth concept shown in a design application" loading="lazy"></figure>
       </div>
+      <p class="about__lead rv">For me, that means identifying the real problem, shaping a direction, and helping people and brands move forward. I&rsquo;m an independent creative based in Jakarta &mdash; small by choice, so I take the time to understand each project, give honest advice, and stay involved until it ships.</p>
+      <div class="process rv">
+        <h3 class="process__title">Defined by design</h3>
+        <p class="process__dek">A four-stage approach that brings strategic thinking and creativity together, helping ideas move from concept through to delivery.</p>
+        <ol class="process__list" id="process-list"></ol>
+      </div>
+      <div class="experience rv">
+        <h3 class="experience__title">The road so far</h3>
+        <div class="experience__list" id="experience-list"></div>
+        <h3 class="experience__title">Tools of the trade</h3>
+        <p class="tools" id="tools-list"></p>
+        <h3 class="experience__title">Certificates</h3>
+        <div class="certs" id="certs-list"></div>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="section results padding-global rv" aria-labelledby="results-heading">
+      <p class="eyebrow" id="results-heading">Results</p>
+      <h2 class="section-title">Attention, measured.</h2>
+      <div class="metrics" id="metrics-grid"></div>
+      <p class="results__src" id="metrics-source"></p>
+      <a class="btn-outline" href="performance.html"><span>See the full performance page</span><svg class="btn-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </section>
+
+    <!-- STUDIO -->
+    <section class="section studio padding-global" id="studio" aria-labelledby="studio-heading">
+      <p class="eyebrow rv">Studio</p>
+      <h2 class="section-title rv" id="studio-heading">Behind the desk &mdash; where the cuts and pages come together.</h2>
+      <p class="studio__dek rv">A small, working space in Jakarta: timeline on one screen, type specimens on the other, coffee close by. Most days end with a render queued and tomorrow&rsquo;s brief already open.</p>
+      <div class="studio-grid rv" id="studio-grid" aria-label="Studio photos"></div>
+      <a class="btn-outline rv" href="#contact"><span>Work with me</span><svg class="btn-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact padding-global" id="contact" aria-labelledby="contact-heading">
+      <p class="eyebrow rv">Contact</p>
+      <h2 class="section-title contact__title rv" id="contact-heading">Let&rsquo;s make something happen.</h2>
+      <p class="contact__dek rv">Have a project in mind, an idea to explore, or simply want to say hello? I&rsquo;d love to hear from you.</p>
+      <dl class="contact__rows rv">
+        <div><dt>Address</dt><dd><a href="https://maps.google.com/?q=Jakarta,+Indonesia" target="_blank" rel="noopener">Jakarta, Indonesia</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:shatyagian@gmail.com?subject=Hello%20Shatya!">shatyagian@gmail.com</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/6288293237643" target="_blank" rel="noopener">+62 882-9323-7643</a></dd></div>
+      </dl>
+      <span id="message" tabindex="-1"></span>
+      <form class="contact-form rv" id="contact-form" data-analytics-form method="post" action="/api/contact" aria-labelledby="contact-form-title">
+        <h3 id="contact-form-title">Send us a message</h3>
+        <div class="wf-form-grid">
+          <div class="wf-field">
+            <label for="contact-name">Nama <span class="required-mark" aria-hidden="true">*</span></label>
+            <input id="contact-name" name="name" type="text" autocomplete="name" required maxlength="80" placeholder="Nama kamu">
+          </div>
+          <div class="wf-field">
+            <label for="contact-email">Email <span class="optional-mark">(opsional)</span></label>
+            <input id="contact-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="nama@email.com">
+          </div>
+        </div>
+        <div class="wf-field">
+          <label for="contact-message">Pesan <span class="required-mark" aria-hidden="true">*</span></label>
+          <textarea id="contact-message" name="message" rows="4" required maxlength="1200" placeholder="Tulis pesan, kebutuhan project, atau pertanyaan"></textarea>
+        </div>
+        <div class="wf-checks">
+          <label class="wf-check"><input type="checkbox" name="consentFollowUp"> <span>Saya setuju dihubungi balik kalau saya mengisi email.</span></label>
+          <label class="wf-check"><input type="checkbox" name="consentPortfolio"> <span>Pesan ini boleh disimpan sebagai catatan portfolio.</span></label>
+        </div>
+        <div class="wf-honeypot" aria-hidden="true" tabindex="-1">
+          <label for="contact-company">Company</label>
+          <input id="contact-company" name="company" type="text" autocomplete="off" tabindex="-1">
+        </div>
+        <input type="hidden" name="pagePath" value="">
+        <input type="hidden" name="referrer" value="">
+        <input type="hidden" name="landingPath" value="">
+        <input type="hidden" name="utmSource" value="">
+        <input type="hidden" name="utmMedium" value="">
+        <input type="hidden" name="utmCampaign" value="">
+        <input type="hidden" name="utmContent" value="">
+        <input type="hidden" name="utmTerm" value="">
+        <input type="hidden" name="deviceType" value="">
+        <input type="hidden" name="language" value="">
+        <div class="wf-form__actions">
+          <button class="btn-outline" type="submit"><span>Kirim Pesan</span><svg class="btn-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <p class="wf-form__status" data-form-status role="status" aria-live="polite" aria-atomic="true"></p>
+        </div>
+      </form>
     </section>
   </main>
 
-  <!-- ROOM OVERLAY -->
-  <div class="room" id="room" hidden aria-label="Inside the island">
-    <div class="room__top">
-      <p class="room__place" id="room-place">Inside</p>
-      <button class="room__out" type="button" id="room-out">Step outside</button>
+  <!-- FOOTER -->
+  <footer class="footer padding-global">
+    <p class="footer__socials">
+      <a href="https://www.instagram.com/mkg_indonesia/" target="_blank" rel="noopener">Insta.</a>
+      <a href="https://www.linkedin.com/in/shatya-gian-harana-suranto" target="_blank" rel="noopener">LinkedIn.</a>
+      <a href="https://www.behance.net/shatyagian1/projects" target="_blank" rel="noopener">Behance.</a>
+    </p>
+    <p class="footer__contact-label">Contact us</p>
+    <p class="footer__big">
+      <a href="mailto:shatyagian@gmail.com?subject=Hello%20Shatya!">shatyagian@gmail.com</a>
+      <a href="https://wa.me/6288293237643" target="_blank" rel="noopener">+62 882-9323-7643</a>
+    </p>
+    <div class="footer__grid">
+      <nav aria-label="Footer">
+        <a href="#about">About</a><a href="#work">Work</a><a href="#studio">Studio</a><a href="#contact">Contact</a>
+      </nav>
+      <nav aria-label="Elsewhere">
+        <a href="https://www.instagram.com/mkg_indonesia/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.linkedin.com/in/shatya-gian-harana-suranto" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.behance.net/shatyagian1/projects" target="_blank" rel="noopener">Behance</a>
+      </nav>
+      <p>Jakarta,<br>Indonesia</p>
     </div>
-    <p class="room__line" id="room-line"></p>
-    <div class="room-tags" id="roomTags" aria-label="Things in the room"></div>
-    <div class="say" id="say" hidden role="status" aria-live="polite"><p></p><div class="say-acts" hidden></div><i aria-hidden="true"></i></div>
-    <button class="acttip" id="actTip" type="button" hidden>Move closer <b>WASD</b></button>
-    <p class="room-hint">WASD or arrows to move &middot; drag to look &middot; tap a labelled object</p>
-  </div>
+    <div class="footer__clients" id="footer-clients" aria-hidden="true"></div>
+    <div class="footer__legal">
+      <p>&copy; 2020 &ndash; 2026 Shatya Gian Harana Suranto</p>
+      <p><a href="#" onclick="return false">Privacy and cookies</a></p>
+    </div>
+  </footer>
 
-  <!-- READING SHEET -->
-  <div class="sheet" id="sheet" hidden role="dialog" aria-modal="false" aria-label="Reading">
-    <div class="wrap">
-      <div class="top">
-        <p class="sheet__crumb" id="sheet-crumb">Island</p>
-        <button class="sheet__close" type="button" id="sheet-close">Close</button>
-      </div>
-      <div class="body">
-        <div class="sheet-dynamic" id="sheet-dynamic"></div>
-        <div class="contact-slot" id="contact-slot">
-          <form class="contact-form" id="contact-form" data-analytics-form method="post" action="/api/contact" aria-labelledby="contact-form-title">
-            <div class="contact-form__head">
-              <h3 id="contact-form-title">Atau titip pesan singkat</h3>
-              <p>Tanpa email keluar. Pilih mana yang boleh disimpan.</p>
-            </div>
-            <div class="wf-form-grid">
-              <div class="wf-field">
-                <label for="contact-name">Nama <span class="required-mark" aria-hidden="true">*</span></label>
-                <input id="contact-name" name="name" type="text" autocomplete="name" required maxlength="80" placeholder="Nama kamu">
-              </div>
-              <div class="wf-field">
-                <label for="contact-email">Email <span class="optional-mark">(opsional)</span></label>
-                <input id="contact-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="nama@email.com">
-              </div>
-            </div>
-            <div class="wf-field">
-              <label for="contact-message">Pesan <span class="required-mark" aria-hidden="true">*</span></label>
-              <textarea id="contact-message" name="message" rows="4" required maxlength="1200" placeholder="Tulis pesan, kebutuhan project, atau pertanyaan"></textarea>
-            </div>
-            <div class="wf-checks">
-              <label class="wf-check"><input type="checkbox" name="consentFollowUp"> <span>Saya setuju dihubungi balik kalau saya mengisi email.</span></label>
-              <label class="wf-check"><input type="checkbox" name="consentPortfolio"> <span>Pesan ini boleh disimpan sebagai catatan portfolio.</span></label>
-            </div>
-            <div class="wf-honeypot" aria-hidden="true" tabindex="-1">
-              <label for="contact-company">Company</label>
-              <input id="contact-company" name="company" type="text" autocomplete="off" tabindex="-1">
-            </div>
-            <input type="hidden" name="pagePath" value="">
-            <input type="hidden" name="referrer" value="">
-            <input type="hidden" name="landingPath" value="">
-            <input type="hidden" name="utmSource" value="">
-            <input type="hidden" name="utmMedium" value="">
-            <input type="hidden" name="utmCampaign" value="">
-            <input type="hidden" name="utmContent" value="">
-            <input type="hidden" name="utmTerm" value="">
-            <input type="hidden" name="deviceType" value="">
-            <input type="hidden" name="language" value="">
-            <div class="wf-form__actions">
-              <button class="btn-pill btn-pill--ink" type="submit">Kirim Pesan</button>
-              <p class="wf-form__status" data-form-status role="status" aria-live="polite" aria-atomic="true"></p>
-            </div>
-          </form>
-        </div>
-        <div class="sheet-catalog" id="sheet-catalog" hidden>
-          <div class="catalog-shell">
-            <div class="catalog-stage" data-catalog>
-              <button class="catalog-arrow" type="button" data-catalog-prev aria-label="Previous catalog page"><span aria-hidden="true">&#8592;</span></button>
-              <div class="catalog-viewport">
-                <div class="catalog-book" id="catalog-book" data-catalog-book></div>
-              </div>
-              <button class="catalog-arrow" type="button" data-catalog-next aria-label="Next catalog page"><span aria-hidden="true">&#8594;</span></button>
-            </div>
-            <div class="catalog-toolbar">
-              <p class="catalog-status" data-catalog-status>Pages 1&ndash;2 of 12</p>
-              <div class="catalog-dots" data-catalog-dots aria-label="Catalog pages"></div>
-            </div>
+  <a class="chat-btn" id="chat-btn" href="#contact" aria-label="Go to the contact form">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+
+  <!-- CASE OVERLAY -->
+  <div class="case" id="case" hidden role="dialog" aria-modal="true" aria-labelledby="case-title">
+    <div class="case__top">
+      <p class="case__crumb" id="case-crumb">Work</p>
+      <button class="case__close" type="button" id="case-close">Close</button>
+    </div>
+    <div class="case__body" id="case-body"></div>
+    <div class="case__catalog" id="case-catalog" hidden>
+      <div class="catalog-shell">
+        <div class="catalog-stage" data-catalog>
+          <button class="catalog-arrow" type="button" data-catalog-prev aria-label="Previous catalog page"><span aria-hidden="true">&#8592;</span></button>
+          <div class="catalog-viewport">
+            <div class="catalog-book" id="catalog-book" data-catalog-book></div>
           </div>
+          <button class="catalog-arrow" type="button" data-catalog-next aria-label="Next catalog page"><span aria-hidden="true">&#8594;</span></button>
+        </div>
+        <div class="catalog-toolbar">
+          <p class="catalog-status" data-catalog-status>Pages 1&ndash;2 of 12</p>
+          <div class="catalog-dots" data-catalog-dots aria-label="Catalog pages"></div>
         </div>
       </div>
     </div>
-  </div>
-
-  <!-- SMALL PREVIEW -->
-  <div class="peek" id="peek" hidden role="dialog" aria-modal="false" aria-labelledby="peek-title">
-    <button class="peek__close" type="button" id="peek-close" aria-label="Close preview">&times;</button>
-    <p class="peek__thing" id="peek-thing">From the room</p>
-    <h3 id="peek-title"></h3>
-    <p class="peek__line" id="peek-line"></p>
-    <div class="peek__media" id="peek-media"></div>
-    <a class="peek__go" id="peek-go" href="#" target="_blank" rel="noopener" hidden></a>
-    <button class="peek__go" id="peek-mode" type="button" hidden></button>
+    <div class="case__more">
+      <p class="case__more-label">View more work</p>
+      <div id="case-more"></div>
+    </div>
   </div>
 
   <!-- VIDEO DIALOG -->
@@ -462,7 +345,6 @@
       <p class="project-dialog__eyebrow">Now playing</p>
       <h2 class="project-dialog__title" id="dialog-title"></h2>
       <p class="project-dialog__desc" id="dialog-description"></p>
-      <ul class="dialog-list" id="dialog-list" hidden></ul>
       <div class="project-dialog__media" id="dialog-gallery"></div>
     </div>
   </dialog>
@@ -490,11 +372,11 @@
   </dialog>
 
   <script src="assets/vendor/page-flip.browser.js" defer></script>
-  <script src="sea-data.js?v=2"></script>
-  <script type="module" src="sea-app.js?v=6"></script>
+  <script src="studio-data.js?v=1"></script>
+  <script src="studio.js?v=1" defer></script>
   <script>
-    // Failsafe: never trap the user behind the loader if a module fails.
-    window.addEventListener('load', function(){ setTimeout(function(){ var l=document.getElementById('loader'); if(l && !l.classList.contains('is-done')){ l.classList.add('is-done'); document.body.classList.remove('loading'); } }, 4500); });
+    // Failsafe: never trap the user behind the loader if a script fails.
+    window.addEventListener('load', function(){ setTimeout(function(){ var l=document.getElementById('loader'); if(l && !l.classList.contains('is-done')){ l.classList.add('is-done'); document.body.classList.remove('loading'); } }, 4000); });
   </script>
 </body>
 </html>
