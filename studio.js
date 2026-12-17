@@ -744,6 +744,27 @@
   window.openProject = openProject;
   window.openZoom = openZoom;
 
+  /* ================= TEASER DUO: autoplay when visible ================= */
+  const duoAutoplay = [...document.querySelectorAll("[data-autoplay-when-visible]")];
+  if (duoAutoplay.length && "IntersectionObserver" in window && !prefersReduced.matches) {
+    const pausedByUser = new WeakSet();
+    duoAutoplay.forEach((video) => {
+      video.addEventListener("pause", () => { if (!video.ended) pausedByUser.add(video); });
+      video.addEventListener("play", () => pausedByUser.delete(video));
+    });
+    const duoObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const video = entry.target;
+        if (entry.isIntersecting) {
+          if (!pausedByUser.has(video)) video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      });
+    }, { threshold: 0.35 });
+    duoAutoplay.forEach((video) => duoObserver.observe(video));
+  }
+
   /* ================= BOOT ================= */
   buildClients();
   buildServices();
