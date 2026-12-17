@@ -40,7 +40,7 @@
   }
   </script>
   <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="studio.css?v=1">
+  <link rel="stylesheet" href="studio.css?v=2">
   <script src="analytics.js?v=1" defer></script>
 </head>
 <body>
@@ -100,11 +100,11 @@
         </div>
       </div>
       <nav class="menu__nav" aria-label="Sections">
-        <div class="menu__item"><span class="menu__num">01</span><a href="#top">Home</a></div>
-        <div class="menu__item"><span class="menu__num">02</span><a href="#work">Work</a></div>
-        <div class="menu__item"><span class="menu__num">03</span><a href="#about">About</a></div>
-        <div class="menu__item"><span class="menu__num">04</span><a href="#studio">Studio</a></div>
-        <div class="menu__item"><span class="menu__num">05</span><a href="#contact">Contact</a></div>
+        <div class="menu__item"><span class="menu__num">01</span><span class="menu__link-wrap"><a href="#top">Home</a></span></div>
+        <div class="menu__item"><span class="menu__num">02</span><span class="menu__link-wrap"><a href="#work">Work</a></span></div>
+        <div class="menu__item"><span class="menu__num">03</span><span class="menu__link-wrap"><a href="#about">About</a></span></div>
+        <div class="menu__item"><span class="menu__num">04</span><span class="menu__link-wrap"><a href="#studio">Studio</a></span></div>
+        <div class="menu__item"><span class="menu__num">05</span><span class="menu__link-wrap"><a href="#contact">Contact</a></span></div>
       </nav>
     </div>
     <div class="menu__clients" id="menu-clients" aria-hidden="true"></div>
@@ -120,27 +120,27 @@
   <main id="main">
     <!-- HERO -->
     <section class="hero" id="top" aria-labelledby="hero-heading">
+      <svg class="hero-bg-mark" id="hero-bg-mark" viewBox="0 0 400 400" aria-hidden="true"><text x="-24" y="318" font-size="400" font-weight="800" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.28)" stroke-width="1.2" font-family="Inter Tight, sans-serif">S</text></svg>
       <h1 class="sr-only" id="hero-heading">Shatya Gian — Video Editing, Graphic Design and Digital Marketing, Jakarta.</h1>
-      <p class="wordmark" id="wordmark" role="img" aria-label="Shatya Gian"><span>S</span><span>h</span><span>a</span><span>t</span><span>y</span><span>a</span><span class="wm-space">&nbsp;</span><span>G</span><span>i</span><span>a</span><span>n</span></p>
-      <div class="hero__row">
-        <p class="hero__est">EST &mdash; 2020</p>
-        <p class="hero__socials">
-          <a href="https://www.instagram.com/mkg_indonesia/" target="_blank" rel="noopener">Insta.</a>
-          <a href="https://www.linkedin.com/in/shatya-gian-harana-suranto" target="_blank" rel="noopener">LinkedIn.</a>
-          <a href="https://www.behance.net/shatyagian1/projects" target="_blank" rel="noopener">Behance.</a>
-        </p>
-        <p class="hero__dek">I help brands turn raw footage into stories people feel &mdash; then design the visuals that make them consistent everywhere.</p>
+      <div class="hero__lockup">
+        <p class="wordmark" id="wordmark" role="img" aria-label="Shatya Gian"><span>S</span><span>h</span><span>a</span><span>t</span><span>y</span><span>a</span><span class="wm-space">&nbsp;</span><span>G</span><span>i</span><span>a</span><span>n</span></p>
+        <p class="hero-script" aria-hidden="true">your creative ally</p>
       </div>
+      <p class="hero__est">EST &mdash; 2020</p>
       <a class="scroll-arrow" id="scroll-arrow" href="#work" aria-label="Scroll to work">
-        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 24 24" width="18" height="26" aria-hidden="true"><path d="M12 2v17M5.5 13.5L12 20l6.5-6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
     </section>
 
-    <section class="hero-media" aria-label="Featured media">
-      <button class="hero-frame" id="hero-frame" type="button" data-project="teaser" aria-label="Play featured teaser video">
-        <img src="assets/images/img-001.webp?v=2" alt="Shatya Gian at a dental industry event" fetchpriority="high">
-        <span class="hero-frame__cap">Presimposium Semarang &mdash; on set · play the teaser</span>
-      </button>
+    <div class="orbs" aria-hidden="true"><span class="orb orb--a" id="orb-a"></span><span class="orb orb--b" id="orb-b"></span></div>
+
+    <section class="hero-media" id="hero-media" aria-label="Featured media">
+      <div class="hero-media__sticky">
+        <button class="hero-frame" id="hero-frame" type="button" data-project="teaser" aria-label="Play featured teaser video">
+          <img id="hero-frame-img" src="assets/images/img-001.webp?v=2" alt="Shatya Gian at a dental industry event" fetchpriority="high">
+          <span class="hero-frame__cap">Presimposium Semarang &mdash; on set · play the teaser</span>
+        </button>
+      </div>
     </section>
 
     <!-- CLIENTS -->
@@ -151,8 +151,10 @@
     <!-- INTRO -->
     <section class="intro padding-global rv" aria-labelledby="intro-heading">
       <h2 class="sr-only" id="intro-heading">Introduction</h2>
-      <p class="intro__text"><span>Shatya Gian</span> &mdash; a creative ally for brands that need video, design and marketing to feel like one voice. I work alongside teams to understand the challenge, shape the idea, and help it move forward.</p>
-      <a class="btn-outline" href="#about"><span>About me</span><svg class="btn-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <p class="text-label">Introduction</p>
+      <p class="intro__text">Shatya Gian &mdash; a creative ally for brands that need video, design and marketing to feel like one voice. I work alongside teams to understand the challenge, shape the idea, and help it move forward.</p>
+      <p class="intro__dek">I help brands turn raw footage into stories people feel &mdash; then design the visuals that make them consistent everywhere it shows up.</p>
+      <a class="btn-outline intro__btn" href="#about"><span>About me</span><svg class="btn-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </section>
 
     <!-- WORK -->
@@ -296,7 +298,10 @@
       </nav>
       <p>Jakarta,<br>Indonesia</p>
     </div>
-    <div class="footer__clients" id="footer-clients" aria-hidden="true"></div>
+    <div class="footer__partners">
+      <p class="footer__partners-label">Partners &amp; clients</p>
+      <div class="footer__clients" id="footer-clients" aria-hidden="true"></div>
+    </div>
     <div class="footer__legal">
       <p>&copy; 2020 &ndash; 2026 Shatya Gian Harana Suranto</p>
       <p><a href="#" onclick="return false">Privacy and cookies</a></p>
@@ -304,7 +309,7 @@
   </footer>
 
   <a class="chat-btn" id="chat-btn" href="#contact" aria-label="Go to the contact form">
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="chat-btn__wave" aria-hidden="true">&#128075;</span>
   </a>
 
   <!-- CASE OVERLAY -->
@@ -372,8 +377,8 @@
   </dialog>
 
   <script src="assets/vendor/page-flip.browser.js" defer></script>
-  <script src="studio-data.js?v=1"></script>
-  <script src="studio.js?v=1" defer></script>
+  <script src="studio-data.js?v=2"></script>
+  <script src="studio.js?v=2" defer></script>
   <script>
     // Failsafe: never trap the user behind the loader if a script fails.
     window.addEventListener('load', function(){ setTimeout(function(){ var l=document.getElementById('loader'); if(l && !l.classList.contains('is-done')){ l.classList.add('is-done'); document.body.classList.remove('loading'); } }, 4000); });

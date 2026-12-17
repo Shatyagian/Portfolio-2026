@@ -26,7 +26,7 @@
     loader?.classList.add("is-done");
     body.classList.remove("loading");
     if (loaderCount) loaderCount.textContent = "100";
-    if (loaderFill) loaderFill.style.width = "100%";
+    if (loaderFill) loaderFill.style.transform = "scaleX(1)";
   }
 
   function runLoader() {
@@ -41,7 +41,7 @@
       p += stepUp + Math.random() * 9;
       if (p >= 100) { p = 100; }
       if (loaderCount) loaderCount.textContent = String(Math.round(p)).padStart(3, "0");
-      if (loaderFill) loaderFill.style.width = p + "%";
+      if (loaderFill) loaderFill.style.transform = `scaleX(${p / 100})`;
       if (p < 100) setTimeout(tick, 85);
       else setTimeout(finishLoader, 220);
     };
@@ -106,18 +106,27 @@
     if (src) src.textContent = DATA?.metricsSource || "";
   }
 
-  const ARROW = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const ARROW = `<svg viewBox="0 0 35 12" aria-hidden="true"><path d="M1 6h30M27 1.5L33.5 6 27 10.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
   function buildWork() {
     const grid = $("#work-grid");
     if (!grid || !DATA?.projects) return;
-    grid.innerHTML = DATA.projects.map((p) => `
-      <button class="work-card rv" type="button" data-ratio="${escapeHtml(p.ratio || "landscape")}" data-case="${escapeHtml(p.slug)}" aria-label="View case: ${escapeHtml(p.title)}">
+    // Row rhythm mirroring the reference: feature/normal and large/normal pairs.
+    const SIZES = ["is-feature", "", "", "is-large", "is-large", "", "", "is-large", "is-feature", ""];
+    const cardHtml = (p, i) => `
+      <button class="work-card ${SIZES[i] || ""} rv" type="button" data-ratio="${escapeHtml(p.ratio || "landscape")}" data-case="${escapeHtml(p.slug)}" aria-label="View case: ${escapeHtml(p.title)}">
         <span class="work-card__media"><img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.alt || p.title)}" loading="lazy" decoding="async"></span>
-        <span class="work-card__title">${escapeHtml(p.title)}</span>
-        <span class="work-card__line">${escapeHtml(p.oneliner)}</span>
-        <span class="work-card__arrow" aria-hidden="true">${ARROW}</span>
-      </button>`).join("");
+        <span class="work-card__caption">
+          <span class="work-card__title">${escapeHtml(p.title)}</span>
+          <span class="work-card__line">${escapeHtml(p.oneliner)}</span>
+          <span class="work-card__arrow" aria-hidden="true">${ARROW}</span>
+        </span>
+      </button>`;
+    let html = "";
+    for (let i = 0; i < DATA.projects.length; i += 2) {
+      html += `<div class="work-row">${cardHtml(DATA.projects[i], i)}${DATA.projects[i + 1] ? cardHtml(DATA.projects[i + 1], i + 1) : ""}</div>`;
+    }
+    grid.innerHTML = html;
   }
 
   function buildStudio() {
@@ -155,21 +164,69 @@
     if (e.target.closest(".menu__item a")) setMenu(false);
   });
 
-  /* ================= SCROLL: NAV SWAP + HERO EXPAND ================= */
+  /* ================= SCROLL: NAV SWAP + HIDE + SCRUB ================= */
   const heroFrame = $("#hero-frame");
+  const heroFrameImg = $("#hero-frame-img");
+  const heroMedia = $("#hero-media");
+  const heroBgMark = $("#hero-bg-mark");
+  const orbA = $("#orb-a");
+  const orbB = $("#orb-b");
+  const scrollArrow = $("#scroll-arrow");
   let ticking = false;
+  let lastY = window.scrollY;
+
+  function scrub() {
+    const y = window.scrollY;
+    const vh = window.innerHeight;
+    nav?.classList.toggle("is-scrolled", y > vh * 0.55);
+    // Hide nav on scroll down, show on scroll up (never while menu/case open).
+    if (!menuOpen && !body.classList.contains("case-open")) {
+      if (y > 160 && y > lastY + 4) nav?.classList.add("is-hidden");
+      else if (y < lastY - 2) nav?.classList.remove("is-hidden");
+    } else {
+      nav?.classList.remove("is-hidden");
+    }
+    lastY = y;
+    scrollArrow?.classList.toggle("is-hidden", y > vh * 0.9);
+
+    if (prefersReduced.matches || window.innerWidth < 768) return;
+
+    // Hero media: frame clip + image zoom scrubbed over the sticky section.
+    if (heroMedia && heroFrame) {
+      const rect = heroMedia.getBoundingClientRect();
+      const total = Math.max(1, rect.height - vh);
+      const p = clamp(-rect.top / total, 0, 1);
+      const insetY = (12 * (1 - p)).toFixed(2);
+      heroFrame.style.clipPath = `inset(${insetY}% 9.0625%)`;
+      if (heroFrameImg) {
+        const s = lerp(1.12, 1.02, p);
+        heroFrameImg.style.transform = `scale(${s.toFixed(4)}) translateY(${((p - 0.5) * -3).toFixed(2)}%)`;
+      }
+    }
+    // Background mark + orbs drift with scroll.
+    if (heroBgMark) {
+      const p = clamp(y / (vh * 1.2), 0, 1);
+      heroBgMark.style.transform = `translateY(${(p * 90).toFixed(1)}px)`;
+    }
+    if (orbA) orbA.style.transform = `translateY(${(y * 0.12).toFixed(1)}px)`;
+    if (orbB) orbB.style.transform = `translateY(${(-y * 0.09).toFixed(1)}px)`;
+
+    // Work image parallax (only cards near the viewport).
+    $$(".work-card__media").forEach((media) => {
+      const r = media.getBoundingClientRect();
+      if (r.bottom < -160 || r.top > vh + 160) return;
+      const img = media.querySelector("img");
+      if (!img) return;
+      const centerOffset = (r.top + r.height / 2 - vh / 2) / vh; // -0.5..0.5ish
+      const ty = clamp(centerOffset * -26, -16, 16);
+      img.style.transform = `translateY(${ty.toFixed(1)}px) scale(1.1)`;
+    });
+  }
+
   function onScroll() {
     if (ticking) return;
     ticking = true;
-    requestAnimationFrame(() => {
-      ticking = false;
-      nav?.classList.toggle("is-scrolled", window.scrollY > window.innerHeight * 0.55);
-      if (heroFrame && !prefersReduced.matches) {
-        const rect = heroFrame.getBoundingClientRect();
-        const p = clamp(1 - rect.top / (window.innerHeight * 0.95), 0, 1);
-        heroFrame.style.setProperty("--expand", p.toFixed(3));
-      }
-    });
+    requestAnimationFrame(() => { ticking = false; scrub(); });
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
@@ -179,10 +236,24 @@
     const wm = $("#wordmark");
     if (!wm || prefersReduced.matches || !finePointer.matches) return;
     const letters = $$("span", wm).filter((el) => !el.classList.contains("wm-space"));
-    const state = letters.map(() => ({ w: 780, s: 1, tw: 780, ts: 1 }));
+    // Flex items: widening a letter's box pushes its neighbours because the
+    // row uses justify-content: space-between (mirrors the reference stretch).
+    const state = letters.map(() => ({ wght: 780, tw: 780, w: 0, twd: 0, nat: 0 }));
     let raf = 0;
     let lastTs = 0;
     let hovering = false;
+
+    function measure() {
+      letters.forEach((el, i) => {
+        el.style.width = "";
+        el.style.fontVariationSettings = `"wght" 780`;
+      });
+      letters.forEach((el, i) => {
+        state[i].nat = el.offsetWidth || 0;
+        state[i].w = state[i].nat;
+        state[i].twd = state[i].nat;
+      });
+    }
 
     function loop(ts) {
       const dt = Math.min(0.05, lastTs ? (ts - lastTs) / 1000 : 0.016);
@@ -190,40 +261,51 @@
       let moving = false;
       letters.forEach((el, i) => {
         const st = state[i];
-        const k = 1 - Math.exp(-10 * dt);
-        st.w = lerp(st.w, st.tw, k);
-        st.s = lerp(st.s, st.ts, k);
-        if (Math.abs(st.w - st.tw) > 0.5 || Math.abs(st.s - st.ts) > 0.002) moving = true;
-        el.style.fontVariationSettings = `"wght" ${Math.round(st.w)}`;
-        el.style.transform = `scaleX(${st.s.toFixed(3)})`;
+        const k = 1 - Math.exp(-11 * dt);
+        st.wght = lerp(st.wght, st.tw, k);
+        st.w = lerp(st.w, st.twd, k);
+        if (Math.abs(st.wght - st.tw) > 0.6 || Math.abs(st.w - st.twd) > 0.4) moving = true;
+        el.style.fontVariationSettings = `"wght" ${Math.round(st.wght)}`;
+        if (st.nat) el.style.width = st.w.toFixed(1) + "px";
       });
       if (hovering || moving) { raf = requestAnimationFrame(loop); }
       else { raf = 0; lastTs = 0; }
     }
     function kick() { if (!raf) { lastTs = 0; raf = requestAnimationFrame(loop); } }
 
+    wm.addEventListener("pointerenter", () => { if (!state[0].nat) measure(); });
     wm.addEventListener("pointermove", (e) => {
       hovering = true;
       const rects = letters.map((el) => { const r = el.getBoundingClientRect(); return r.left + r.width / 2; });
       letters.forEach((el, i) => {
         const dx = rects[i] - e.clientX;
         const f = Math.exp(-((dx / 210) ** 2));
-        state[i].tw = 520 + f * 380;
-        state[i].ts = 0.94 + f * 0.42;
+        state[i].tw = 540 + f * 360;
+        if (state[i].nat) state[i].twd = state[i].nat * (0.9 + f * 0.5);
       });
       kick();
     });
     wm.addEventListener("pointerleave", () => {
       hovering = false;
-      state.forEach((st) => { st.tw = 780; st.ts = 1; });
+      state.forEach((st) => { st.tw = 780; st.twd = st.nat; });
       kick();
     });
-    // Start at rest weight so it looks intentional before first hover.
+    window.addEventListener("resize", () => { measure(); }, { passive: true });
     letters.forEach((el) => { el.style.fontVariationSettings = `"wght" 780`; });
+    if (document.fonts?.ready) document.fonts.ready.then(() => measure()).catch(() => {});
   }
 
   /* ================= REVEAL + COUNTERS ================= */
   function initReveal() {
+    // Wrap section titles so they rise from behind an overflow mask.
+    $$(".section-title.rv").forEach((title) => {
+      if (title.querySelector(".rv-line")) return;
+      const span = document.createElement("span");
+      span.className = "rv-line";
+      span.textContent = title.textContent.trim();
+      title.textContent = "";
+      title.appendChild(span);
+    });
     const els = $$(".rv");
     if (prefersReduced.matches || !("IntersectionObserver" in window)) {
       els.forEach((el) => el.classList.add("in"));
@@ -273,10 +355,10 @@
     setInterval(() => {
       if (document.hidden) return;
       round++;
-      slots.forEach((slot) => {
+      slots.forEach((slot, slotIdx) => {
         const imgs = $$("img", slot);
         if (!imgs.length) return;
-        const activeIdx = (round % imgs.length);
+        const activeIdx = ((round + slotIdx) % imgs.length);
         imgs.forEach((im, i) => im.classList.toggle("is-active", i === activeIdx));
         const cap = $("figcaption", slot);
         if (cap && imgs[activeIdx]) cap.textContent = imgs[activeIdx].alt || "";
