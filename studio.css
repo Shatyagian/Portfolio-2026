@@ -247,8 +247,9 @@ body.menu-open .menu__item:nth-child(5) a { transition-delay: .4s; }
   .hero-media { height: auto; padding: 0 var(--gutter); }
   .hero-media__sticky { position: relative; height: auto; overflow: visible; }
   .hero-frame { position: relative; height: auto; clip-path: none; }
-  .hero-frame :is(img, video) { aspect-ratio: 1066/480; height: auto; transform: none; }
+  .hero-frame :is(img, video) { aspect-ratio: 1066/480; height: auto; object-fit: contain; transform: none; }
   .hero-frame__cap { left: .75rem; bottom: .75rem; }
+  .hero-media { padding-bottom: 1rem; }
   .logos { padding-top: 1.5rem; }
 }
 
@@ -533,7 +534,7 @@ dialog.project-dialog::backdrop, dialog.image-zoom::backdrop, dialog.catalog-zoo
   .hero-media { height: auto; }
   .hero-media__sticky { position: relative; height: auto; overflow: visible; }
   .hero-frame { position: relative; height: auto; clip-path: none; }
-  .hero-frame :is(img, video) { aspect-ratio: 1066/480; height: auto; transform: none !important; }
+  .hero-frame :is(img, video) { aspect-ratio: 1066/480; height: auto; object-fit: contain; transform: none !important; }
   .work-card__media img { transform: none !important; }
   .menu__item a { transform: none; }
   .studio-slot img:first-child { opacity: 1 !important; }
