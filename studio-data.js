@@ -204,20 +204,6 @@ window.STUDIO_DATA = {
       alt: "Maklon catalog page 1",
       body: "The Maklon catalog for Prima Dental / MKG Indonesia — layout, typography and product rhythm built as one system. Drag the corner or use the arrows to browse all twelve pages.",
       catalog: { count: 12, label: "Maklon catalog" }
-    },
-    {
-      slug: "instagram-results",
-      title: "Attention, measured",
-      oneliner: "Content → measurable growth for @mkg_indonesia",
-      tags: ["Social Media", "Results"],
-      ratio: "portrait",
-      image: "assets/images/img-057.webp",
-      alt: "Instagram performance visual",
-      body: "A short look at what moved on @mkg_indonesia — 118,109 total views in 60 days, up 16.5%. The full IPK breakdown lives on the performance page.",
-      metrics: true,
-      links: [
-        { label: "See the full performance page", href: "performance.html", meta: "Full IPK breakdown" }
-      ]
     }
   ],
 

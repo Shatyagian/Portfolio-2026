@@ -99,13 +99,6 @@
     return `<div class="metric"><strong data-count="${m.value}" data-count-format="${escapeHtml(m.format || "")}">${formatted}</strong><span>${escapeHtml(m.label)}${m.note ? ` <em>${escapeHtml(m.note)}</em>` : ""}</span></div>`;
   }
 
-  function buildMetrics() {
-    const grid = $("#metrics-grid");
-    if (grid) grid.innerHTML = (DATA?.metrics || []).map(metricHtml).join("");
-    const src = $("#metrics-source");
-    if (src) src.textContent = DATA?.metricsSource || "";
-  }
-
   const ARROW = `<svg viewBox="0 0 35 12" aria-hidden="true"><path d="M1 6h30M27 1.5L33.5 6 27 10.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
   function buildWork() {
@@ -769,7 +762,6 @@
   buildServices();
   buildProcess();
   buildExperience();
-  buildMetrics();
   buildWork();
   buildStudio();
   initReveal();
