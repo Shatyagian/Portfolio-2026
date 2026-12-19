@@ -55,8 +55,7 @@
     const track = $("#logos-track");
     if (track) track.innerHTML = names + names;
     const menuClients = $("#menu-clients");
-    if (menuClients) menuClients.innerHTML = (DATA?.clients || []).map((c) => `<span>${escapeHtml(c.name)}</span>`).join("");
-    const footerClients = $("#footer-clients");
+    if (menuClients) menuClients.innerHTML = (DATA?.clients || []).map((c) => `<span>${escapeHtml(c.name)}</span>`).join("");    const footerClients = $("#footer-clients");
     if (footerClients) footerClients.innerHTML = (DATA?.clients || []).map((c) => `<span>${escapeHtml(c.name)}</span>`).join("");
   }
 
