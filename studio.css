@@ -96,17 +96,17 @@ body.menu-open .nav.is-hidden { transform: none; }
 .nav.is-scrolled .nav__word { opacity: 0; transform: translateY(-8px); }
 .nav.is-scrolled .nav__mark { opacity: 1; transform: none; }
 .nav__middle {
-  position: absolute; top: 2.0625rem; left: calc(31.78% + 3.30238vw); right: 9.0625vw;
-  display: grid; grid-template-columns: 32.717% 1fr; column-gap: 0;
-  font-size: .6875rem; font-weight: 300; line-height: 1.4; min-height: 2.2em;
-  transition: opacity .4s ease;
+  display: none;
 }
-.nav__layer { grid-column: 1; grid-row: 1; width: 9.875rem; white-space: nowrap; transition: opacity .35s ease, transform .35s ease; }
-.nav__layer span { display: block; }
-.nav__layer--contact { opacity: 0; transform: translateY(6px); }
-.nav.is-scrolled .nav__layer--desc { opacity: 0; transform: translateY(-6px); }
-.nav.is-scrolled .nav__layer--contact { opacity: 1; transform: none; }
-.nav__burger { width: 2rem; height: 1.3rem; position: relative; flex-shrink: 0; margin-top: .25rem; }
+.nav__links {
+  display: flex; align-items: center; gap: 2.2rem;
+  font-family: var(--mono); font-size: .6875rem; font-weight: 500;
+  letter-spacing: .14em; text-transform: uppercase;
+  margin-right: 2.5rem;
+}
+.nav__links a { text-decoration: none; opacity: .85; transition: opacity .3s ease; }
+.nav__links a:hover { opacity: 1; }
+.nav__burger { display: none; width: 2rem; height: 1.3rem; position: relative; flex-shrink: 0; margin-top: .25rem; }
 .nav__burger span { position: absolute; left: 0; width: 100%; height: 2px; background: currentColor; transition: transform .3s ease, opacity .3s ease; }
 .nav__burger span:nth-child(1) { top: 0; }
 .nav__burger span:nth-child(2) { top: .5775rem; }
@@ -120,7 +120,8 @@ body.menu-open .nav__burger span:nth-child(3) { transform: translateY(-.5775rem)
   .nav::before { content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: -1.5rem; z-index: -1; pointer-events: none; background: linear-gradient(to bottom, rgba(14,21,29,.75), rgba(14,21,29,0)); }
   body.menu-open .nav::before { display: none; }
   body.menu-open .nav { color: var(--dark-on-yellow); }
-  .nav__middle { display: none; }
+  .nav__links { display: none; }
+  .nav__burger { display: block; }
 }
 
 /* ---------- MENU ---------- */
