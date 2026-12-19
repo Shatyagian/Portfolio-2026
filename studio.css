@@ -249,6 +249,7 @@ body.menu-open .menu__item:nth-child(5) a { transition-delay: .4s; }
   .hero-frame { position: relative; height: auto; clip-path: none; }
   .hero-frame :is(img, video) { aspect-ratio: 1066/480; height: auto; transform: none; }
   .hero-frame__cap { left: .75rem; bottom: .75rem; }
+  .logos { padding-top: 1.5rem; }
 }
 
 /* ---------- LOGOS MARQUEE ---------- */
