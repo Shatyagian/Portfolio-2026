@@ -234,7 +234,7 @@ body.menu-open .menu__item:nth-child(5) a { transition-delay: .4s; }
   clip-path: none;
   will-change: transform;
 }
-.hero-frame img { width: 100%; height: 100%; object-fit: cover; background: var(--bg-soft); transform: scale(1.12); will-change: transform; }
+.hero-frame :is(img, video) { width: 100%; height: 100%; object-fit: cover; background: var(--bg-soft); transform: scale(1.12); will-change: transform; }
 .hero-frame__cap {
   position: absolute; left: calc(var(--gutter) + 1rem); bottom: 1.25rem; padding: 7px 12px;
   background: rgba(14,21,29,.78); color: #fff; font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
@@ -247,7 +247,7 @@ body.menu-open .menu__item:nth-child(5) a { transition-delay: .4s; }
   .hero-media { height: auto; padding: 0 var(--gutter); }
   .hero-media__sticky { position: relative; height: auto; overflow: visible; }
   .hero-frame { position: relative; height: auto; clip-path: none; }
-  .hero-frame img { aspect-ratio: 1048/589.5; height: auto; transform: none; }
+  .hero-frame :is(img, video) { aspect-ratio: 1066/480; height: auto; transform: none; }
   .hero-frame__cap { left: .75rem; bottom: .75rem; }
 }
 
@@ -532,7 +532,7 @@ dialog.project-dialog::backdrop, dialog.image-zoom::backdrop, dialog.catalog-zoo
   .hero-media { height: auto; }
   .hero-media__sticky { position: relative; height: auto; overflow: visible; }
   .hero-frame { position: relative; height: auto; clip-path: none; }
-  .hero-frame img { aspect-ratio: 1048/589.5; height: auto; transform: none !important; }
+  .hero-frame :is(img, video) { aspect-ratio: 1066/480; height: auto; transform: none !important; }
   .work-card__media img { transform: none !important; }
   .menu__item a { transform: none; }
   .studio-slot img:first-child { opacity: 1 !important; }
